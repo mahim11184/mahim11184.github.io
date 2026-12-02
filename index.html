@@ -668,7 +668,12 @@
       // Water reflection line sits at ~72% down the screen
       horizonY = Math.floor(height * 0.72);
 
-      generateWorld();
+      // Generate the terrain once per visit. Mobile browsers can fire resize
+      // events while scrolling as their address bar expands/collapses.
+      // Only rebuild if the actual render width changes.
+      if (backMountains.length !== width) {
+        generateWorld();
+      }
     }
 
     /**
