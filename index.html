@@ -612,8 +612,6 @@
     let horizonY = 0;
     let time = 0;
     let lastTimestamp = 0;
-    let lastRender = 0;
-    const frameInterval = 1000 / 24; // Limit background work to 24 FPS for smoother scrolling
 
     // Scene elements
     let stars = [];
@@ -911,13 +909,6 @@
      * Main frame render loop
      */
     function render(timestamp) {
-      requestAnimationFrame(render);
-      if (document.hidden) {
-        lastTimestamp = 0;
-        return;
-      }
-      if (timestamp - lastRender < frameInterval) return;
-      lastRender = timestamp;
       if (!lastTimestamp) lastTimestamp = timestamp;
       const dt = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
       lastTimestamp = timestamp;
@@ -1099,6 +1090,7 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(buffer, 0, 0, canvas.width, canvas.height);
 
+      requestAnimationFrame(render);
     }
 
     /**
