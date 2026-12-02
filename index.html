@@ -1,588 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mahim11184 // Systems Architect & Creator of Niobium-Lite</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        niobium: {
-                            50: '#eef9ff',
-                            100: '#dcf2ff',
-                            200: '#b3e7ff',
-                            300: '#6ed5ff',
-                            400: '#21beff',
-                            500: '#00a3f5',
-                            600: '#0081d1',
-                            700: '#0066a9',
-                            800: '#00568b',
-                            900: '#064873',
-                            950: '#042d4b',
-                        },
-                        obsidian: {
-                            900: '#0a0c10',
-                            850: '#0f131a',
-                            800: '#161b24',
-                            700: '#212836',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10110f">
+<title>mahim11184 — Building things for everyone</title>
+<meta name="description" content="Projects, experiments and open-source work by mahim11184.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10110f;--panel:#171916;--panel2:#1d201b;--line:#30352d;--text:#f1f2e9;--muted:#a4aa9b;--green:#c6f36a;--orange:#ffb36b;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}.topbar{height:76px;position:sticky;top:0;z-index:20;background:#10110fe8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--green);color:#151811;display:grid;place-items:center;font-weight:900}.navlinks{display:flex;gap:30px;color:var(--muted);font-size:13px}.navlinks a:hover,.footlinks a:hover{color:var(--green)}.navright{display:flex;align-items:center;gap:12px}.pillbtn{border:1px solid var(--line);border-radius:999px;padding:10px 17px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:.2s}.pillbtn:hover{border-color:var(--green);transform:translateY(-2px)}.pillbtn.primary{background:var(--green);color:#151811;border-color:var(--green)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px}
+.hero{padding:100px 0 84px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:600px;height:600px;right:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,#c6f36a18,transparent 68%);pointer-events:none}.eyebrow{font:11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 15px #c6f36a}.hero h1{font-size:clamp(48px,8vw,92px);line-height:.99;letter-spacing:-.075em;max-width:850px;margin:25px 0 24px;font-weight:800}.hero h1 em{font-style:normal;color:var(--green)}.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:590px;line-height:1.8}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.hero-bottom{margin-top:76px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.section{padding:75px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.kicker{font:11px var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--green)}h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:1.1;margin:10px 0 0}.section-desc{max-width:390px;color:var(--muted);font-size:13px}
+.feature{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}.feature-copy{padding:clamp(26px,5vw,54px);display:flex;flex-direction:column;justify-content:center}.tag{font:10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--green)}.feature h3{font-size:clamp(30px,4vw,46px);letter-spacing:-.06em;line-height:1.05;margin:16px 0}.feature p{color:var(--muted);font-size:14px;max-width:490px}.feature-art{min-height:330px;background:radial-gradient(ellipse at 60% 45%,#a6dc4c33,transparent 45%),linear-gradient(135deg,#20291c,#151a14);display:grid;place-items:center;position:relative;overflow:hidden}.browser-window{width:76%;max-width:390px;border:1px solid #ffffff28;border-radius:14px;background:#10140fee;box-shadow:0 25px 70px #0009;transform:rotate(-5deg);overflow:hidden}.windowbar{height:28px;border-bottom:1px solid #ffffff20;display:flex;align-items:center;gap:5px;padding:0 11px}.windowbar i{width:6px;height:6px;border-radius:50%;background:#77806e}.screen{padding:24px 20px 30px}.screen-logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:#141811;display:grid;place-items:center;font-weight:900;margin-bottom:20px}.screen-line{height:7px;background:#ffffff1b;border-radius:9px;margin:10px 0;width:75%}.screen-line.short{width:48%}.screen-card{height:54px;border:1px solid #ffffff19;border-radius:9px;margin-top:18px;background:linear-gradient(90deg,#c6f36a20,#ffffff05)}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.project{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:26px;display:flex;flex-direction:column;min-height:280px;transition:.2s}.project:hover{transform:translateY(-4px);border-color:#879b5a}.project-top{display:flex;justify-content:space-between;align-items:center}.project-icon{width:42px;height:42px;border-radius:13px;background:#c6f36a18;color:var(--green);display:grid;place-items:center;font-weight:900;font-family:var(--mono)}.status{font:10px var(--mono);color:var(--green);border:1px solid #c6f36a40;padding:6px 9px;border-radius:99px}.project h3{font-size:25px;letter-spacing:-.05em;margin:24px 0 7px}.project p{font-size:13px;color:var(--muted);margin:0 0 24px;max-width:460px}.project-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:17px;border-top:1px solid var(--line);font:11px var(--mono);color:var(--muted)}.arrow{color:var(--green);font-size:18px}
+.release{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:#141712;padding:22px}.release-head{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:15px}.release h3{margin:0;font-size:17px}.release small{font:10px var(--mono);color:var(--muted)}.release-list{display:grid;gap:10px}.release-item{padding:14px;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:14px}.release-item p{margin:3px 0 0;color:var(--muted);font-size:11px}.download{font:11px var(--mono);color:var(--green);white-space:nowrap}.plainbtn{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font:10px var(--mono);cursor:pointer}.plainbtn:hover{color:var(--green);border-color:var(--green)}
+.manifesto{border:1px solid var(--line);border-radius:22px;padding:clamp(28px,5vw,56px);background:linear-gradient(120deg,#1b2117,#151813)}.manifesto h2{max-width:760px}.manifesto h2 span{color:var(--green)}.manifesto-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font:11px var(--mono);color:var(--muted)}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.road{padding:22px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}.road .number{font:11px var(--mono);color:var(--green)}.road h3{margin:24px 0 7px;font-size:19px}.road p{font-size:12px;color:var(--muted);margin:0}.road .state{display:inline-block;margin-top:20px;font:10px var(--mono);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:35px 0 45px;margin-top:35px}.footerrow{display:flex;justify-content:space-between;gap:20px;align-items:center}.footlinks{display:flex;gap:22px;font-size:12px;color:var(--muted)}.copyright{font:10px var(--mono);color:#73796d;margin-top:25px}
+@media(max-width:760px){.wrap{width:min(100% - 30px,600px)}.topbar{height:66px}.navlinks{display:none}.menu{display:block}.navright .pillbtn{padding:9px 12px}.hero{padding:72px 0 55px}.hero-bottom{margin-top:55px;flex-direction:column}.section{padding:54px 0}.section-head{display:block}.section-desc{margin-top:15px}.feature{grid-template-columns:1fr}.feature-art{min-height:260px;grid-row:1}.feature-copy{padding:27px}.project-grid,.roadmap{grid-template-columns:1fr}.project{min-height:240px}.release-item{align-items:flex-start;flex-direction:column}.manifesto-bottom,.footerrow{align-items:flex-start;flex-direction:column}.footlinks{flex-wrap:wrap}.hero h1{font-size:clamp(48px,13vw,72px)}}
+#mobile-nav{display:none;padding:8px 0 15px;border-top:1px solid var(--line)}#mobile-nav a{display:block;padding:10px 4px;color:var(--muted);font-size:13px}#mobile-nav.open{display:block}
+</style>
 </head>
-<body class="bg-obsidian-900 text-slate-200 font-sans antialiased selection:bg-niobium-500 selection:text-white overflow-x-hidden">
-
-    <!-- Ambient Background Grid & Glows -->
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <!-- Subtle Radial Glows -->
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-niobium-600/20 rounded-full blur-3xl"></div>
-        <div class="absolute top-1/2 -right-40 w-[32rem] h-[32rem] bg-indigo-600/15 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-cyan-600/15 rounded-full blur-3xl"></div>
-        <!-- Subtle Matrix/Grid Pattern via SVG -->
-        <svg class="absolute inset-0 w-full h-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
-                </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
-    </div>
-
-    <!-- Custom Toast / Notification Container (No alert() used) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian-900/75 border-b border-slate-800/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Logo / Handle -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <img id="nav-avatar"
-                         src="https://github.com/mahim11184.png"
-                         onerror="this.src='https://placehold.co/80x80/0f131a/38bdf8?text=M1'"
-                         alt="mahim11184 avatar"
-                         class="w-9 h-9 rounded-xl border border-niobium-500/40 object-cover shadow-lg shadow-niobium-500/25 group-hover:scale-105 transition-transform">
-                    <div class="flex flex-col">
-                        <span class="font-mono font-bold text-white tracking-tight text-sm sm:text-base">mahim11184</span>
-                        <span class="text-[10px] font-mono text-niobium-400 uppercase tracking-widest">Software Developer</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Nav Links -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
-                    <a href="#profile" class="hover:text-white transition-colors">Profile</a>
-                    <a href="#top-projects" class="hover:text-niobium-400 transition-colors">Top Projects</a>
-                    <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
-                </nav>
-
-                <!-- CTA Button -->
-                <div class="flex items-center gap-3">
-                    <a href="https://github.com/mahim11184" target="_blank" rel="noopener noreferrer" 
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-sm font-medium text-white transition-all shadow-sm hover:shadow-niobium-500/10">
-                        <i class="fa-brands fa-github text-base"></i>
-                        <span class="hidden sm:inline">GitHub</span>
-                    </a>
-                    <!-- Mobile Menu Toggle -->
-                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-850 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
-            <a href="#profile" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">Profile</a>
-            <a href="#top-projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-niobium-400 bg-niobium-950/40">Top Projects</a>
-            <a href="#roadmap" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">Roadmap</a>
-        </div>
-    </header>
-
-    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- TOP SECTION: GITHUB PROFILE DETAILS -->
-        <section id="profile" class="pt-12 pb-14 sm:pt-16 sm:pb-16">
-            <div class="rounded-3xl bg-obsidian-850/90 border border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left shadow-xl">
-                <!-- Avatar -->
-                <img id="gh-avatar"
-                     src="https://github.com/mahim11184.png"
-                     onerror="this.src='https://placehold.co/160x160/0f131a/38bdf8?text=M1'"
-                     alt="mahim11184 avatar"
-                     class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl border-2 border-niobium-500/40 object-cover shadow-lg shrink-0">
-                
-                <!-- Details -->
-                <div class="flex-1 space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-niobium-500/10 border border-niobium-500/30 text-xs font-mono text-niobium-400">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span>@mahim11184 • Software Developer</span>
-                    </div>
-                    <h1 id="gh-name" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                        mahim11184
-                    </h1>
-                    <p id="gh-bio" class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed hidden"></p>
-                    <div id="gh-meta" class="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs font-mono text-slate-300">
-                        <span class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-slate-800">
-                            <i class="fa-brands fa-github text-niobium-400 mr-1.5"></i>@mahim11184
-                        </span>
-                    </div>
-                    <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3">
-                        <a href="https://github.com/mahim11184" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-white transition">
-                            <i class="fa-brands fa-github"></i>
-                            <span>github.com/mahim11184</span>
-                        </a>
-                        <a href="#top-projects"
-                           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-niobium-600 hover:bg-niobium-500 text-xs sm:text-sm font-semibold text-white transition">
-                            <span>Top Projects</span>
-                            <i class="fa-solid fa-arrow-down text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TOP PROJECTS SECTION: NIOBIUM-LITE & FLAPPY NYAM -->
-        <section id="top-projects" class="pb-16 space-y-6">
-            <div class="mb-6">
-                <span class="text-xs font-mono text-niobium-400 uppercase tracking-widest">Featured Creations</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">Top Projects</h2>
-            </div>
-
-            <!-- PROJECT 1: NIOBIUM-LITE (VIEW REPO + 0.3 LATEST DOWNLOAD + OLDER VERSIONS) -->
-            <div id="niobium-lite" class="rounded-3xl bg-gradient-to-br from-obsidian-850 to-niobium-950/30 border-2 border-niobium-500/40 p-6 sm:p-8 shadow-xl">
-                <!-- Project Info + View Repo Button -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-800/80">
-                    <div class="space-y-3 max-w-2xl">
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-niobium-400 to-indigo-600 flex items-center justify-center text-white font-mono font-bold">
-                                Nb
-                            </div>
-                            <h3 class="text-2xl font-extrabold text-white">Niobium-Lite</h3>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-mono text-emerald-400">
-                                Android System WebView Browser
-                            </span>
-                        </div>
-                        <p id="nb-description" class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            An ultra-lightweight Android System WebView browser engineered specifically for low-end & low-RAM smartphones. Delivers fast browsing with tiny storage and minimal memory usage.
-                        </p>
-                        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400 pt-1">
-                            <span class="flex items-center gap-1.5"><i class="fa-brands fa-android text-emerald-400"></i> Low-End Phones</span>
-                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-400"></i> <span id="nb-stars">1</span> Stars</span>
-                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-code-fork text-niobium-400"></i> <span id="nb-forks">0</span> Forks</span>
-                        </div>
-                    </div>
-
-                    <!-- View Repo Button -->
-                    <div class="shrink-0">
-                        <a href="https://github.com/mahim11184/niobium-lite" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm shadow-md transition">
-                            <i class="fa-brands fa-github text-base"></i>
-                            <span>View Repo</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 0.3 Latest Release Download -->
-                <div id="latest-release-container" class="pt-6">
-                    <div class="p-6 rounded-2xl bg-obsidian-900/70 border border-slate-800 text-center font-mono text-sm text-slate-400">
-                        <i class="fa-solid fa-circle-notch fa-spin text-niobium-400 mr-2"></i>
-                        Loading 0.3 latest release...
-                    </div>
-                </div>
-
-                <!-- Older Versions Toggle Button -->
-                <div id="older-versions-toggle-wrap" class="mt-5 hidden">
-                    <button id="toggle-older-btn" type="button" onclick="toggleOlderVersions()"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-2xl bg-obsidian-900 hover:bg-slate-800 border border-slate-700/90 text-xs sm:text-sm font-mono font-semibold text-slate-300 hover:text-white transition cursor-pointer">
-                        <i id="older-chevron" class="fa-solid fa-chevron-down text-niobium-400 transition-transform"></i>
-                        <span id="older-btn-text">Older Versions</span>
-                    </button>
-                </div>
-
-                <!-- Collapsible Older Versions Container -->
-                <div id="older-releases-container" class="hidden mt-4 space-y-4"></div>
-            </div>
-
-            <!-- PROJECT 2: FLAPPY NYAN -->
-            <div id="flappy-nyan" class="rounded-3xl bg-gradient-to-br from-obsidian-850 to-amber-950/20 border border-amber-500/40 hover:border-amber-400/70 p-6 sm:p-8 shadow-xl transition">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div class="space-y-3 max-w-2xl">
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-white font-mono font-bold shadow-md shadow-amber-500/20">
-                                <i class="fa-solid fa-gamepad"></i>
-                            </div>
-                            <h3 class="text-2xl font-extrabold text-white">Flappy Nyan</h3>
-                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-mono text-amber-300">
-                                Web Arcade Game
-                            </span>
-                        </div>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            Fast-paced, retro-inspired web arcade game—fly, dodge obstacles, and chase your high score right in the browser.
-                        </p>
-                        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400 pt-1">
-                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-globe text-amber-400"></i> flappy9an.netlify.app</span>
-                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-300"></i> Instant Play</span>
-                        </div>
-                    </div>
-
-                    <!-- Play Flappy Nyan Button -->
-                    <div class="shrink-0">
-                        <a href="https://flappy9an.netlify.app" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-sm shadow-lg shadow-amber-500/20 transition">
-                            <i class="fa-solid fa-play"></i>
-                            <span>Play Flappy Nyan</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ROADMAP: NIOBIUM-LITE, NIOBIUM FULL & NEBUCAT -->
-        <section id="roadmap" class="pb-20">
-            <div class="mb-8">
-                <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Future Roadmap</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
-                    Upcoming Projects & Future Releases
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1: Niobium-Lite -->
-                <div class="rounded-3xl bg-obsidian-850 border border-niobium-500/40 p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-mono font-bold text-emerald-400">
-                                ● Available Now
-                            </span>
-                            <span class="font-mono text-xs text-slate-400">Low-End Phones</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">Niobium-Lite</h3>
-                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                            Built on Android System WebView for low-RAM and entry-level phones—tiny APK size, minimal RAM usage, and instant startup.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Card 2: Niobium Full Version -->
-                <div class="rounded-3xl bg-gradient-to-br from-obsidian-850 to-indigo-950/30 border border-indigo-500/40 p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-xs font-mono font-bold text-indigo-300">
-                                ◌ Future Release
-                            </span>
-                            <span class="font-mono text-xs text-slate-400">High-End Phones</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">Niobium (Full Version)</h3>
-                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                            Coming in the future for high-end smartphones—bringing advanced power-user features, custom UI polish, and flagship performance.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Card 3: Nebucat -->
-                <div class="rounded-3xl bg-gradient-to-br from-obsidian-850 to-orange-950/30 border border-orange-500/40 p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-xs font-mono font-bold text-orange-300">
-                                ◌ Coming Soon
-                            </span>
-                            <span class="font-mono text-xs text-slate-400">Firefox-Based</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                            <i class="fa-brands fa-firefox-browser text-orange-400"></i>
-                            <span>Nebucat</span>
-                        </h3>
-                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                            An upcoming Firefox-based Android browser with full add-on/extension support, a cool modern UI, and rich built-in features.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="relative z-10 border-t border-slate-800/80 bg-obsidian-950/80 py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <img id="footer-avatar"
-                     src="https://github.com/mahim11184.png"
-                     onerror="this.src='https://placehold.co/80x80/0f131a/38bdf8?text=M1'"
-                     alt="mahim11184 avatar"
-                     class="w-8 h-8 rounded-xl border border-niobium-500/40 object-cover">
-                <span class="text-sm font-semibold text-white">mahim11184</span>
-            </div>
-
-            <div class="flex items-center gap-6 text-sm text-slate-400">
-                <a href="https://github.com/mahim11184" target="_blank" rel="noopener noreferrer" class="hover:text-niobium-400 transition-colors flex items-center gap-2">
-                    <i class="fa-brands fa-github"></i>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://github.com/mahim11184/niobium-lite" target="_blank" rel="noopener noreferrer" class="hover:text-niobium-400 transition-colors flex items-center gap-2">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    <span>Niobium-Lite</span>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- APPLICATION LOGIC -->
-    <script>
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        function toggleMobileMenu() {
-            if (mobileMenu) mobileMenu.classList.toggle('hidden');
-        }
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-        }
-
-        // Toggle Older Versions visibility
-        let olderExpanded = false;
-        function toggleOlderVersions() {
-            const container = document.getElementById('older-releases-container');
-            const chevron = document.getElementById('older-chevron');
-            const btnText = document.getElementById('older-btn-text');
-            olderExpanded = !olderExpanded;
-
-            if (olderExpanded) {
-                container.classList.remove('hidden');
-                chevron.style.transform = 'rotate(180deg)';
-                btnText.textContent = 'Hide Older Versions';
-            } else {
-                container.classList.add('hidden');
-                chevron.style.transform = 'rotate(0deg)';
-                const count = container.children.length;
-                btnText.textContent = `Older Versions (${count})`;
-            }
-        }
-
-        /**
-         * Live GitHub Data + Releases Hydration for mahim11184 & niobium-lite
-         */
-        async function loadGitHubData() {
-            const username = 'mahim11184';
-            const flagshipRepo = 'niobium-lite';
-
-            try {
-                const [userRes, nbRes, releasesRes] = await Promise.all([
-                    fetch(`https://api.github.com/users/${username}`),
-                    fetch(`https://api.github.com/repos/${username}/${flagshipRepo}`),
-                    fetch(`https://api.github.com/repos/${username}/${flagshipRepo}/releases`)
-                ]);
-
-                if (userRes.ok) {
-                    const user = await userRes.json();
-                    if (user.name) {
-                        document.getElementById('gh-name').textContent = user.name;
-                    } else if (user.login) {
-                        document.getElementById('gh-name').textContent = user.login;
-                    }
-                    const bioEl = document.getElementById('gh-bio');
-                    if (bioEl && user.bio) {
-                        bioEl.textContent = user.bio;
-                        bioEl.classList.remove('hidden');
-                    }
-                    const metaContainer = document.getElementById('gh-meta');
-                    if (metaContainer) {
-                        const metaItems = [];
-                        if (user.login) metaItems.push(`<span class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-slate-800"><i class="fa-solid fa-at text-niobium-400 mr-1"></i>${user.login}</span>`);
-                        if (user.company) metaItems.push(`<span class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-slate-800"><i class="fa-solid fa-building text-niobium-400 mr-1.5"></i>${user.company}</span>`);
-                        if (user.location) metaItems.push(`<span class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-slate-800"><i class="fa-solid fa-location-dot text-niobium-400 mr-1.5"></i>${user.location}</span>`);
-                        if (user.blog) {
-                            const blogUrl = user.blog.startsWith('http') ? user.blog : `https://${user.blog}`;
-                            metaItems.push(`<a href="${blogUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-slate-800 hover:border-niobium-500/50 transition"><i class="fa-solid fa-link text-niobium-400 mr-1.5"></i>${user.blog}</a>`);
-                        }
-                        if (typeof user.public_repos === 'number') metaItems.push(`<span class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-slate-800"><i class="fa-solid fa-book-bookmark text-niobium-400 mr-1.5"></i>${user.public_repos} Public Repos</span>`);
-                        if (metaItems.length > 0) {
-                            metaContainer.innerHTML = metaItems.join('');
-                        }
-                    }
-                    if (user.avatar_url) {
-                        document.getElementById('gh-avatar').src = user.avatar_url;
-                        const navAvatar = document.getElementById('nav-avatar');
-                        const footerAvatar = document.getElementById('footer-avatar');
-                        if (navAvatar) navAvatar.src = user.avatar_url;
-                        if (footerAvatar) footerAvatar.src = user.avatar_url;
-                    }
-                }
-
-                if (nbRes.ok) {
-                    const liveNb = await nbRes.json();
-                    document.getElementById('nb-stars').textContent = liveNb.stargazers_count ?? 1;
-                    document.getElementById('nb-forks').textContent = liveNb.forks_count ?? 0;
-                    if (liveNb.description) document.getElementById('nb-description').textContent = liveNb.description;
-                }
-
-                if (releasesRes.ok) {
-                    const releases = await releasesRes.json();
-                    renderReleases(releases);
-                } else {
-                    renderReleases([]);
-                }
-            } catch (err) {
-                renderReleases([]);
-            }
-        }
-
-        /**
-         * Build a clean Release Card
-         */
-        function createReleaseCard(rel, isLatest, releaseNumber) {
-            const pubDate = rel.published_at
-                ? new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
-                : `Release #${releaseNumber}`;
-            const assets = Array.isArray(rel.assets) ? rel.assets : [];
-
-            const assetsHtml = assets.length > 0
-                ? assets.map(asset => {
-                    const sizeMB = (asset.size / (1024 * 1024)).toFixed(2);
-                    return `
-                        <a href="${asset.browser_download_url}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-niobium-500 to-indigo-600 hover:from-niobium-400 hover:to-indigo-500 text-xs sm:text-sm font-mono text-white font-bold shadow-lg shadow-niobium-500/25 transition">
-                            <i class="fa-brands fa-android text-emerald-300 text-base"></i>
-                            <span>Download (${sizeMB} MB)</span>
-                            <i class="fa-solid fa-download"></i>
-                        </a>
-                    `;
-                }).join('')
-                : `
-                    <a href="${rel.html_url}" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-niobium-500 to-indigo-600 hover:from-niobium-400 hover:to-indigo-500 text-xs sm:text-sm font-mono text-white font-bold shadow-lg shadow-niobium-500/25 transition">
-                        <i class="fa-brands fa-android text-emerald-300 text-base"></i>
-                        <span>Download (${rel.tag_name})</span>
-                        <i class="fa-solid fa-download"></i>
-                    </a>
-                `;
-
-            const card = document.createElement('div');
-            card.className = isLatest
-                ? 'p-5 sm:p-6 rounded-2xl bg-obsidian-900/80 border border-niobium-500/40'
-                : 'p-5 rounded-2xl bg-obsidian-900/60 border border-slate-800 hover:border-slate-700 transition';
-
-            card.innerHTML = `
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                    <div class="space-y-2 max-w-2xl">
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="px-3 py-1 rounded-lg bg-niobium-500/20 border border-niobium-400/40 font-mono text-xs font-bold text-niobium-300">
-                                ${rel.tag_name || `Release #${releaseNumber}`}
-                            </span>
-                            ${isLatest
-                                ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold uppercase">● Latest</span>'
-                                : '<span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 font-mono text-[10px] font-bold uppercase">Older Version</span>'}
-                            <span class="text-xs font-mono text-slate-500">${pubDate}</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white">
-                            ${rel.name || rel.tag_name}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-400 whitespace-pre-line leading-relaxed">
-                            ${rel.body ? rel.body.slice(0, 240) + (rel.body.length > 240 ? '...' : '') : 'Official Niobium-Lite Android System WebView browser release.'}
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
-                        ${assetsHtml}
-                    </div>
-                </div>
-            `;
-            return card;
-        }
-
-        /**
-         * Render Latest Release upfront + put older versions inside the toggleable section
-         */
-        function renderReleases(releases) {
-            const latestContainer = document.getElementById('latest-release-container');
-            const olderContainer = document.getElementById('older-releases-container');
-            const toggleWrap = document.getElementById('older-versions-toggle-wrap');
-            const olderBtnText = document.getElementById('older-btn-text');
-
-            latestContainer.innerHTML = '';
-            olderContainer.innerHTML = '';
-
-            const fallbackReleases = [
-                {
-                    tag_name: '0.3',
-                    name: 'Niobium-Lite 0.3 (Latest)',
-                    html_url: 'https://github.com/mahim11184/niobium-lite/releases/latest',
-                    published_at: null,
-                    body: 'Latest 0.3 System WebView browser release for low-end Android phones with improved speed and ultra-low RAM usage.',
-                    assets: []
-                },
-                {
-                    tag_name: '0.2',
-                    name: 'Niobium-Lite 0.2',
-                    html_url: 'https://github.com/mahim11184/niobium-lite/releases',
-                    published_at: null,
-                    body: 'Second release featuring refined WebView controls and reduced memory overhead on low-RAM Android devices.',
-                    assets: []
-                },
-                {
-                    tag_name: '0.1',
-                    name: 'Niobium-Lite 0.1',
-                    html_url: 'https://github.com/mahim11184/niobium-lite/releases',
-                    published_at: null,
-                    body: 'Initial release of Niobium-Lite: an ultra-lightweight Android System WebView browser built for low-end phones.',
-                    assets: []
-                }
-            ];
-
-            const releaseList = (Array.isArray(releases) && releases.length > 0)
-                ? releases
-                : fallbackReleases;
-
-            // Render Latest Release (0.3)
-            const latestCard = createReleaseCard(releaseList[0], true, releaseList.length);
-            latestContainer.appendChild(latestCard);
-
-            // Render Older Releases behind the "Older Versions" button
-            const olderReleases = releaseList.slice(1);
-            if (olderReleases.length > 0) {
-                toggleWrap.classList.remove('hidden');
-                olderBtnText.textContent = `Older Versions (${olderReleases.length})`;
-                olderReleases.forEach((rel, idx) => {
-                    const releaseNum = releaseList.length - 1 - idx;
-                    olderContainer.appendChild(createReleaseCard(rel, false, releaseNum));
-                });
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            loadGitHubData();
-        });
-    </script>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#"><span class="brand-mark">M.</span><span>mahim11184</span></a>
+<nav class="navlinks"><a href="#work">Work</a><a href="#about">About</a><a href="#roadmap">Roadmap</a></nav>
+<div class="navright"><a class="pillbtn" href="https://github.com/mahim11184" target="_blank" rel="noopener">↗ GitHub</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
+</div><div class="wrap" id="mobile-nav"><a href="#work">Work</a><a href="#about">About</a><a href="#roadmap">Roadmap</a></div></header>
+<main>
+<section class="hero wrap">
+<div class="eyebrow"><span class="dot"></span> Independent developer · Open source</div>
+<h1>Building things<br>that make tech <em>feel simple.</em></h1>
+<p class="lead">I’m mahim11184. I build lightweight apps, browser experiments and small games—with a focus on making useful software accessible to more people.</p>
+<div class="hero-actions"><a class="pillbtn primary" href="#work">Explore my work ↘</a><a class="pillbtn" href="https://github.com/mahim11184" target="_blank" rel="noopener">View source on GitHub ↗</a></div>
+<div class="hero-bottom"><span>Curious mind. Practical builds.</span><span id="githubStats">Open-source projects · Bangladesh</span></div>
+</section>
+<section class="section wrap" id="work">
+<div class="section-head"><div><div class="kicker">Selected work / 01</div><h2>Projects built with purpose.</h2></div><p class="section-desc">A selection of experiments and tools. Each project starts with a simple idea: make something useful, playful or easier to access.</p></div>
+<div class="feature">
+<div class="feature-copy"><div class="tag">Featured project · Android</div><h3>Niobium-Lite</h3><p>An ultra-lightweight Android browser built with System WebView, designed for entry-level phones and limited memory. A small browser with the essentials, without unnecessary weight.</p><div class="hero-actions"><a class="pillbtn primary" href="https://github.com/mahim11184/niobium-lite" target="_blank" rel="noopener">Explore repository ↗</a><a class="pillbtn" href="https://github.com/mahim11184/niobium-lite/releases/latest" target="_blank" rel="noopener">Latest release ↓</a></div></div>
+<div class="feature-art" aria-label="Abstract browser interface illustration"><div class="browser-window"><div class="windowbar"><i></i><i></i><i></i></div><div class="screen"><div class="screen-logo">Nb</div><div class="screen-line"></div><div class="screen-line short"></div><div class="screen-card"></div></div></div></div>
+</div>
+<div class="release"><div class="release-head"><div><div class="tag">Downloads</div><h3>Niobium-Lite releases</h3></div><small id="releaseStatus">Checking GitHub…</small></div><div class="release-list" id="releaseList"><div class="release-item"><div><strong>Latest version</strong><p>Loading release information…</p></div></div></div></div>
+<div class="project-grid" style="margin-top:18px">
+<a class="project" href="https://flappy9an.netlify.app" target="_blank" rel="noopener"><div class="project-top"><div class="project-icon">▶</div><span class="status">PLAYABLE</span></div><h3>Flappy Nyan</h3><p>A quick, retro-inspired browser arcade game. Fly through obstacles, chase a high score and jump straight into the action.</p><div class="project-foot"><span>WEB GAME · INSTANT PLAY</span><span class="arrow">↗</span></div></a>
+<a class="project" href="https://github.com/mahim11184/nebucat" target="_blank" rel="noopener"><div class="project-top"><div class="project-icon">N</div><span class="status">IN DEVELOPMENT</span></div><h3>Nebucat</h3><p>A Firefox-based Android browser project exploring a modern browsing experience and powerful add-on support.</p><div class="project-foot"><span>ANDROID · GECKO</span><span class="arrow">↗</span></div></a>
+</div>
+</section>
+<section class="section wrap" id="about"><div class="manifesto"><div class="kicker">The idea / 02</div><h2>Good software shouldn’t need <span>expensive hardware</span> or a complicated setup.</h2><p class="lead">I’m interested in lightweight development, open-source tools and projects that work on everyday devices. I learn by building, testing, fixing and trying again.</p><div class="manifesto-bottom"><span>BUILD SMALL. THINK BIG.</span><a class="pillbtn" href="https://github.com/mahim11184" target="_blank" rel="noopener">Follow the work ↗</a></div></div></section>
+<section class="section wrap" id="roadmap"><div class="section-head"><div><div class="kicker">What’s next / 03</div><h2>Still under construction.</h2></div><p class="section-desc">Projects evolve. These are the directions currently on the workbench.</p></div>
+<div class="roadmap">
+<div class="road"><span class="number">01 / AVAILABLE</span><h3>Niobium-Lite</h3><p>Keep improving the lightweight browser experience for low-end Android phones.</p><span class="state">● RELEASED · ITERATING</span></div>
+<div class="road"><span class="number">02 / EXPLORING</span><h3>Niobium Full</h3><p>A more capable browser concept with a richer interface and advanced features.</p><span class="state">○ FUTURE PROJECT</span></div>
+<div class="road"><span class="number">03 / BUILDING</span><h3>Nebucat</h3><p>Continue exploring a Gecko-based Android browser and extension support.</p><span class="state">○ IN DEVELOPMENT</span></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="footerrow"><a class="brand" href="#"><span class="brand-mark">M.</span><span>mahim11184</span></a><div class="footlinks"><a href="https://github.com/mahim11184" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/mahim11184/niobium-lite" target="_blank" rel="noopener">Niobium-Lite ↗</a><a href="https://flappy9an.netlify.app" target="_blank" rel="noopener">Flappy Nyan ↗</a></div></div><div class="copyright">© <span id="year"></span> mahim11184 · Made with curiosity.</div></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobile-nav').classList.toggle('open'));
+async function loadReleases(){const list=document.getElementById('releaseList'),status=document.getElementById('releaseStatus');try{const [r,repo]=await Promise.all([fetch('https://api.github.com/repos/mahim11184/niobium-lite/releases'),fetch('https://api.github.com/repos/mahim11184/niobium-lite')]);if(repo.ok){const d=await repo.json();document.getElementById('githubStats').textContent=d.stargazers_count+' stars · '+d.forks_count+' forks · Open source'}if(!r.ok)throw new Error('GitHub API unavailable');const releases=await r.json();if(!releases.length)throw new Error('No releases published');list.innerHTML='';releases.slice(0,4).forEach((rel,i)=>{const asset=(rel.assets||[]).find(a=>a.name.toLowerCase().endsWith('.apk'));const row=document.createElement('div');row.className='release-item';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=rel.name||rel.tag_name||'Release';const desc=document.createElement('p');desc.textContent=(rel.tag_name||'')+' · '+new Date(rel.published_at).toLocaleDateString();info.append(title,desc);const link=document.createElement('a');link.className='download';link.href=asset?asset.browser_download_url:rel.html_url;link.target='_blank';link.rel='noopener';link.textContent=asset?'Download APK ↓':'View release ↗';row.append(info,link);list.append(row)});status.textContent='LIVE FROM GITHUB'}catch(e){status.textContent='RELEASE PAGE';list.innerHTML='<div class="release-item"><div><strong>Niobium-Lite downloads</strong><p>Open the GitHub releases page to see available versions and APK files.</p></div><a class="download" href="https://github.com/mahim11184/niobium-lite/releases" target="_blank" rel="noopener">View releases ↗</a></div>'}}
+loadReleases();
+</script>
 </body>
 </html>
