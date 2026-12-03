@@ -62,7 +62,7 @@
 #auroraCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
 </style>
 <style>
-.site-sidebar{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(24rem,88vw);height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-y:auto;background:rgba(15,23,36,.98);border-left:1px solid rgba(71,85,105,.75);box-shadow:-24px 0 70px rgba(0,0,0,.45);backdrop-filter:blur(22px);transform:translateX(105%);transition:transform .32s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.site-sidebar{position:fixed;z-index:80;inset:0 0 0 auto;width:min(24rem,88vw);height:auto;min-height:100vh;min-height:100dvh;max-height:none;display:flex;flex-direction:column;overflow-y:auto;background:rgba(15,23,36,.98);border-left:1px solid rgba(71,85,105,.75);box-shadow:-24px 0 70px rgba(0,0,0,.45);backdrop-filter:blur(22px);transform:translateX(105%);transition:transform .32s cubic-bezier(.22,.75,.25,1);will-change:transform}
 .site-sidebar.is-open{transform:translateX(0)}
 .sidebar-backdrop{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.62);opacity:0;pointer-events:none;transition:opacity .28s ease;backdrop-filter:blur(2px)}
 .sidebar-backdrop.is-open{opacity:1;pointer-events:auto}
