@@ -61,6 +61,14 @@
 <style>
 #auroraCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
 </style>
+<style>
+.site-sidebar{position:fixed;z-index:80;top:0;right:0;width:min(21rem,86vw);height:100dvh;overflow-y:auto;background:rgba(15,23,36,.98);border-left:1px solid rgba(71,85,105,.75);box-shadow:-24px 0 70px rgba(0,0,0,.45);backdrop-filter:blur(22px);transform:translateX(105%);transition:transform .32s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.site-sidebar.is-open{transform:translateX(0)}
+.sidebar-backdrop{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.62);opacity:0;pointer-events:none;transition:opacity .28s ease;backdrop-filter:blur(2px)}
+.sidebar-backdrop.is-open{opacity:1;pointer-events:auto}
+body.sidebar-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.site-sidebar,.sidebar-backdrop{transition:none}}
+</style>
 </head>
 <body class="bg-obsidian-900 text-slate-200 font-sans antialiased selection:bg-niobium-500 selection:text-white overflow-x-hidden">
 
@@ -94,25 +102,29 @@
                     <img src="https://github.com/mahim11184.png" alt="mahim11184 logo" class="h-10 w-10 rounded-xl border border-cyan-400/40 object-cover shadow-lg shadow-cyan-500/20">
                     <span class="truncate font-mono text-base font-bold tracking-tight text-white sm:text-lg">mahim11184</span>
                 </a>
-                <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-700 bg-slate-800/90 text-slate-100 transition hover:border-cyan-400/60 hover:bg-slate-700">
+                <button id="mobile-menu-btn" type="button" aria-label="Open navigation sidebar" aria-expanded="false" aria-controls="mobile-menu" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-700 bg-slate-800/90 text-slate-100 transition hover:border-cyan-400/60 hover:bg-slate-700">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden fixed right-4 top-[4.75rem] z-[60] w-[min(19rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-700 bg-[#0f1724]/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-2xl">
-            <div class="mb-3 flex items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-800/70 p-3">
+    </header>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="mobile-menu" class="site-sidebar" aria-hidden="true" aria-label="Main navigation">
+        <div class="flex items-center justify-between border-b border-slate-700/80 px-5 py-5">
+            <div class="flex items-center gap-3 min-w-0">
                 <img src="https://github.com/mahim11184.png" alt="mahim11184 logo" class="h-12 w-12 rounded-xl border border-cyan-400/40 object-cover">
                 <div class="min-w-0">
                     <div class="truncate font-mono text-sm font-bold text-white">mahim11184</div>
                     <div class="text-xs text-cyan-300">GitHub profile</div>
                 </div>
             </div>
-            <nav class="grid gap-1">
-                <a href="index.html" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-700/80 hover:text-white"><i class="fa-solid fa-house w-5 text-center text-cyan-300"></i>Home</a>
-                <a href="projects.html" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-700/80 hover:text-white"><i class="fa-solid fa-layer-group w-5 text-center text-cyan-300"></i>Projects</a>
-            </nav>
+            <button id="sidebar-close-btn" type="button" aria-label="Close navigation sidebar" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-slate-300 hover:bg-slate-700 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
         </div>
-    </header>
+        <nav class="grid gap-2 p-4">
+            <a href="index.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-700/80 hover:text-white"><i class="fa-solid fa-house w-5 text-center text-cyan-300"></i>Home</a>
+            <a href="projects.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-700/80 hover:text-white"><i class="fa-solid fa-layer-group w-5 text-center text-cyan-300"></i>Projects</a>
+        </nav>
+    </aside>
 
     <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -347,15 +359,24 @@
 
     <!-- APPLICATION LOGIC -->
     <script>
-        // Mobile menu toggle
+        // Slide-in navigation sidebar
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        function toggleMobileMenu() {
-            if (mobileMenu) mobileMenu.classList.toggle('hidden');
+        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+        const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+        function setSidebarOpen(open) {
+            if (!mobileMenu || !sidebarBackdrop || !mobileMenuBtn) return;
+            mobileMenu.classList.toggle('is-open', open);
+            sidebarBackdrop.classList.toggle('is-open', open);
+            document.body.classList.toggle('sidebar-open', open);
+            mobileMenu.setAttribute('aria-hidden', String(!open));
+            sidebarBackdrop.setAttribute('aria-hidden', String(!open));
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
         }
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-        }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => setSidebarOpen(true));
+        if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', () => setSidebarOpen(false));
+        if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') setSidebarOpen(false); });
 
         // Toggle Older Versions visibility
         let olderExpanded = false;
@@ -812,8 +833,11 @@
       // Aurora fades out near the very top zenith and right behind the horizon
       if (ny > 0.92 || ny < 0.04) return null;
 
-      const rippleWarp = 0;
-      const rippleBoost = 0;
+      // Restore flowing curtain motion: layered horizontal wave distortion and
+      // gentle vertical pulse keep the aurora visibly alive without extra passes.
+      const rippleWarp = Math.sin(y * 0.19 + t * 1.35) * 4.2
+                       + Math.sin(y * 0.075 - t * 0.82 + x * 0.012) * 2.6;
+      const rippleBoost = 0.16 + 0.08 * Math.sin(x * 0.018 + y * 0.045 - t * 1.1);
 
       const wx = x + rippleWarp;
 
@@ -842,7 +866,7 @@
           c1 = Math.max(0, 1 + distUp / 0.025) * rays1;
           h1 = 0;
         } else {
-          const heightSpan = 0.38 + 0.07 * Math.sin(wx * 0.03 + t * 0.8);
+          const heightSpan = 0.38 + 0.09 * Math.sin(wx * 0.03 + t * 1.25 + y * 0.025);
           h1 = Math.min(1, distUp / heightSpan);
           c1 = Math.pow(1 - h1, 1.35) * rays1;
         }
@@ -857,7 +881,7 @@
           c2 = Math.max(0, 1 + distUp / 0.025) * rays2 * 0.65;
           h2 = 0;
         } else {
-          const heightSpan = 0.34;
+          const heightSpan = 0.34 + 0.045 * Math.sin(wx * 0.024 - t * 0.9 + y * 0.02);
           h2 = Math.min(1, distUp / heightSpan);
           c2 = Math.pow(1 - h2, 1.5) * rays2 * 0.65;
         }
