@@ -448,6 +448,47 @@ button,a{-webkit-tap-highlight-color:transparent}
   #mobile-menu-btn,#mobile-menu .sidebar-nav a{transition:none!important}
 }
 </style>
+<style id="compact-topbar-sidebar-layer-fix">
+/* Compact header and place the drawer above every page layer. */
+#site-topbar{
+  min-height:0!important;
+  height:64px!important;
+  z-index:1100!important;
+}
+#site-topbar .topbar-inner{
+  min-height:64px!important;
+  height:64px!important;
+  padding-top:7px!important;
+  padding-bottom:7px!important;
+  align-items:center!important;
+}
+#site-topbar .topbar-avatar{width:40px!important;height:40px!important}
+#site-topbar #mobile-menu-btn{width:42px!important;height:42px!important}
+#mobile-menu.site-sidebar{
+  position:fixed!important;
+  inset:0 0 0 auto!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:auto!important;
+  z-index:3000!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  width:min(360px,90vw,calc(100vw - 16px))!important;
+  transform:translateZ(0)!important;
+  isolation:isolate!important;
+}
+#sidebar-backdrop{z-index:2900!important}
+#sidebar-close-btn{position:relative!important;z-index:2!important}
+@media(max-width:640px){
+  #site-topbar,#site-topbar .topbar-inner{height:60px!important;min-height:60px!important}
+  #site-topbar .topbar-inner{padding:6px 14px!important}
+  #site-topbar .topbar-avatar{width:38px!important;height:38px!important}
+  #site-topbar #mobile-menu-btn{width:40px!important;height:40px!important}
+}
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-fuchsia-500 selection:text-white overflow-x-hidden relative">
     <header id="site-topbar" class="sticky top-0 z-50 border-b border-slate-700/70 bg-[#0a0c10]/80 backdrop-blur-xl">
