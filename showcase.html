@@ -1127,3 +1127,38 @@ button,a{-webkit-tap-highlight-color:transparent}
       }
 
       // 6. Render Shimmering Night Lake Reflection (below horizonY)
+</script>
+<script>
+/* Reliable sidebar controller for Web Showcase */
+(function () {
+  function initShowcaseSidebar() {
+    const menuButton = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const closeButton = document.getElementById('sidebar-close-btn');
+    if (!menuButton || !menu || !backdrop) return;
+
+    function setOpen(open) {
+      menu.classList.toggle('is-open', open);
+      backdrop.classList.toggle('is-open', open);
+      document.body.classList.toggle('sidebar-open', open);
+      menu.setAttribute('aria-hidden', String(!open));
+      backdrop.setAttribute('aria-hidden', String(!open));
+      menuButton.setAttribute('aria-expanded', String(open));
+    }
+
+    menuButton.addEventListener('click', function () { setOpen(true); });
+    if (closeButton) closeButton.addEventListener('click', function () { setOpen(false); });
+    backdrop.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShowcaseSidebar, { once: true });
+  } else {
+    initShowcaseSidebar();
+  }
+})();
+</script>
