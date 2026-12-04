@@ -27,12 +27,22 @@
 @media(max-width:620px){.shell{padding:12px}.topbar{padding-bottom:16px}.hero{padding:25px 22px;border-radius:22px}.hero h1{font-size:38px}.grid{grid-template-columns:1fr}.card{min-height:160px}.lower{grid-template-columns:1fr}.section-head{margin-top:24px}.panel{padding:18px}.brand{padding-bottom:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<style id="aura-sidebar-final-fix">
+.aura-sidebar-backdrop{position:fixed;inset:0;z-index:10010;background:rgba(3,7,18,.7);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility 0s linear .28s}
+.aura-sidebar-backdrop.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .28s ease,visibility 0s linear 0s}
+.aura-sidebar-close{display:none;align-items:center;justify-content:center;gap:9px;width:100%;margin:0 0 14px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);font-size:12px;cursor:pointer}
+body.aura-sidebar-open{overflow:hidden!important}
+@media(max-width:980px){#sidebar.sidebar{position:fixed!important;z-index:10020!important;top:12px!important;right:auto!important;bottom:12px!important;left:12px!important;width:min(290px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 24px)!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;transform:translate3d(calc(-100% - 20px),0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .28s ease,visibility 0s linear .28s!important}#sidebar.sidebar.open{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;transition:transform .28s ease,visibility 0s linear 0s!important}.aura-sidebar-close{display:flex!important}}
+@media(prefers-reduced-motion:reduce){.aura-sidebar-backdrop,#sidebar.sidebar{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
+<div class="aura-sidebar-backdrop" id="auraSidebarBackdrop" aria-hidden="true"></div>
 <div class="shell">
 <aside class="sidebar glass" id="sidebar">
   <a class="brand" href="aura.html"><span class="brand-mark">A</span><span><strong>MAHIM<span class="gradient">.OS</span></strong><small>CREATIVE SYSTEM</small></span></a>
+  <button class="aura-sidebar-close" id="auraSidebarClose" type="button" aria-label="Close navigation"><i class="fa-solid fa-xmark"></i> Close menu</button>
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav">
     <a class="active" href="aura.html"><i class="fa-solid fa-grid-2"></i> AURA Overview</a>
@@ -46,7 +56,7 @@
 </aside>
 <main class="main">
   <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px"><button class="menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div><div class="eyebrow">PERSONAL CREATIVE SPACE</div><div style="font-size:12px;color:var(--muted);margin-top:4px">A place where ideas become projects.</div></div></div>
+    <div style="display:flex;align-items:center;gap:12px"><button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><i class="fa-solid fa-bars"></i></button><div><div class="eyebrow">PERSONAL CREATIVE SPACE</div><div style="font-size:12px;color:var(--muted);margin-top:4px">A place where ideas become projects.</div></div></div>
     <div class="top-actions"><span class="pill"><span class="pulse"></span> SYSTEM ONLINE</span><button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><i class="fa-solid fa-sun"></i></button></div>
   </header>
   <section class="hero glass">
@@ -77,7 +87,7 @@
 </main>
 </div>
 <script>
-(()=>{const side=document.getElementById('sidebar'),toggle=document.getElementById('menuToggle'),theme=document.getElementById('themeToggle');const close=()=>{side.classList.remove('open');toggle?.setAttribute('aria-expanded','false')};toggle?.addEventListener('click',()=>{const open=side.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(innerWidth<=980&&side.classList.contains('open')&&!side.contains(e.target)&&!toggle.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});const saved=localStorage.getItem('aura-theme');if(saved==='light')document.documentElement.dataset.theme='light';const paint=()=>{theme.innerHTML=document.documentElement.dataset.theme==='light'?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>'};paint();theme.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';if(light)document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;localStorage.setItem('aura-theme',light?'light':'dark');paint()});document.getElementById('year').textContent=new Date().getFullYear()})();
+(()=>{const side=document.getElementById('sidebar'),toggle=document.getElementById('menuToggle'),backdrop=document.getElementById('auraSidebarBackdrop'),closeButton=document.getElementById('auraSidebarClose'),theme=document.getElementById('themeToggle');const mobile=()=>window.matchMedia('(max-width: 980px)').matches;const setOpen=(open,restoreFocus=true)=>{const shouldOpen=Boolean(open)&&mobile(),wasInside=side.contains(document.activeElement);side.classList.toggle('open',shouldOpen);backdrop?.classList.toggle('open',shouldOpen);document.body.classList.toggle('aura-sidebar-open',shouldOpen);toggle?.setAttribute('aria-expanded',String(shouldOpen));side.setAttribute('aria-hidden',String(mobile()&&!shouldOpen));side.inert=mobile()&&!shouldOpen;if(shouldOpen){closeButton?.focus({preventScroll:true})}else if(restoreFocus&&wasInside){toggle?.focus({preventScroll:true})}};setOpen(false,false);toggle?.addEventListener('click',()=>setOpen(!side.classList.contains('open')));closeButton?.addEventListener('click',()=>setOpen(false));backdrop?.addEventListener('click',()=>setOpen(false));side.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',()=>setOpen(false,false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){e.preventDefault();setOpen(false)}if(e.key==='Tab'&&side.classList.contains('open')){const items=Array.from(side.querySelectorAll('a[href],button:not([disabled])')).filter(el=>el.getClientRects().length);if(items.length){const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}});window.addEventListener('resize',()=>{if(!mobile())setOpen(false,false);else{side.setAttribute('aria-hidden',String(!side.classList.contains('open')));side.inert=!side.classList.contains('open')}});const saved=localStorage.getItem('aura-theme');if(saved==='light')document.documentElement.dataset.theme='light';const paint=()=>{theme.innerHTML=document.documentElement.dataset.theme==='light'?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>'};paint();theme.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';if(light)document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;localStorage.setItem('aura-theme',light?'light':'dark');paint()});document.getElementById('year').textContent=new Date().getFullYear()})();
 </script>
 </body>
 </html>
