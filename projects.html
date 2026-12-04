@@ -211,6 +211,136 @@ button,a{-webkit-tap-highlight-color:transparent}
 #mobile-menu.site-sidebar *{box-sizing:border-box;min-width:0;}
 #mobile-menu.site-sidebar img{max-width:100%;height:auto;object-fit:cover;}
 </style>
+<style id="glass-admin-navigation-skin">
+/* TemplateMo 607 Glass Admin-inspired navigation skin; keeps the existing site layout and controls. */
+#site-topbar{
+  position:sticky!important;top:0!important;z-index:1000!important;
+  width:100%!important;
+  background:linear-gradient(110deg,rgba(9,15,25,.88),rgba(18,22,42,.78),rgba(8,24,31,.86))!important;
+  border-bottom:1px solid rgba(148,163,184,.18)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(145%)!important;
+  backdrop-filter:blur(24px) saturate(145%)!important;
+}
+#site-topbar:after{
+  content:"";position:absolute;left:4%;right:4%;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(45,212,191,.55),rgba(129,140,248,.5),transparent);
+}
+#site-topbar .topbar-inner{
+  width:100%!important;max-width:1240px!important;min-height:76px!important;
+  padding:12px clamp(16px,3vw,34px)!important;margin:0 auto!important;
+}
+#site-topbar .topbar-brand{gap:13px!important;text-decoration:none!important}
+#site-topbar .topbar-avatar{
+  width:46px!important;height:46px!important;border-radius:15px!important;
+  border:1px solid rgba(110,231,220,.5)!important;
+  box-shadow:0 0 0 4px rgba(45,212,191,.07),0 8px 28px rgba(20,184,166,.18)!important;
+}
+#site-topbar .topbar-name{
+  font-family:Outfit,Inter,system-ui,sans-serif!important;font-size:18px!important;
+  font-weight:700!important;letter-spacing:.015em!important;
+  background:linear-gradient(110deg,#f8fafc 15%,#a5f3fc 58%,#c4b5fd 100%);
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+}
+#mobile-menu-btn{
+  width:48px!important;height:48px!important;border-radius:15px!important;
+  border:1px solid rgba(148,163,184,.28)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035))!important;
+  color:#e2e8f0!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 26px rgba(0,0,0,.24)!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease!important;
+}
+#mobile-menu-btn:hover{
+  transform:translateY(-2px)!important;border-color:rgba(94,234,212,.65)!important;
+  background:linear-gradient(145deg,rgba(20,184,166,.22),rgba(99,102,241,.17))!important;
+  box-shadow:0 0 0 4px rgba(45,212,191,.08),0 12px 30px rgba(20,184,166,.15)!important;
+}
+#mobile-menu-btn:active{transform:scale(.95)!important}
+#mobile-menu-btn i{font-size:19px!important}
+#mobile-menu.site-sidebar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(360px,90vw,calc(100vw - 16px))!important;
+  max-width:calc(100vw - 16px)!important;height:100vh!important;height:100dvh!important;
+  max-height:100vh!important;max-height:100dvh!important;min-height:0!important;
+  box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  padding:24px 18px max(22px,env(safe-area-inset-bottom))!important;
+  color:#e2e8f0!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(20,184,166,.16),transparent 42%),
+    radial-gradient(ellipse at 100% 55%,rgba(99,102,241,.16),transparent 46%),
+    linear-gradient(155deg,rgba(17,24,39,.97),rgba(9,14,26,.98) 55%,rgba(12,20,31,.98))!important;
+  border:1px solid rgba(203,213,225,.16)!important;border-right:0!important;
+  border-radius:26px 0 0 26px!important;
+  box-shadow:-24px 0 70px rgba(0,0,0,.48),inset 1px 0 0 rgba(255,255,255,.07)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(145%)!important;backdrop-filter:blur(28px) saturate(145%)!important;
+}
+#mobile-menu.site-sidebar,#mobile-menu.site-sidebar *{box-sizing:border-box;min-width:0}
+#mobile-menu .sidebar-brand{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  padding:4px 2px 20px!important;margin:0 2px 20px!important;
+  border-bottom:1px solid rgba(148,163,184,.16)!important;
+}
+#mobile-menu .sidebar-avatar{
+  width:52px!important;height:52px!important;flex:0 0 52px!important;
+  border-radius:16px!important;border:1px solid rgba(94,234,212,.48)!important;
+  box-shadow:0 0 0 4px rgba(45,212,191,.07),0 10px 28px rgba(0,0,0,.25)!important;
+}
+#mobile-menu .sidebar-brand .font-mono{
+  font-family:Outfit,Inter,system-ui,sans-serif!important;font-size:17px!important;
+  font-weight:700!important;letter-spacing:.01em!important;color:#f8fafc!important;
+}
+#mobile-menu .sidebar-brand .text-slate-400{color:#94a3b8!important}
+#mobile-menu #sidebar-close-btn{
+  border:1px solid rgba(148,163,184,.2)!important;
+  background:rgba(255,255,255,.06)!important;border-radius:13px!important;
+  color:#cbd5e1!important;transition:all .2s ease!important;
+}
+#mobile-menu #sidebar-close-btn:hover{border-color:rgba(94,234,212,.55)!important;background:rgba(20,184,166,.13)!important;color:white!important}
+#mobile-menu .sidebar-kicker{
+  margin:25px 8px 12px!important;padding:0!important;
+  color:#7dd3fc!important;font-size:10px!important;font-weight:700!important;
+  letter-spacing:.2em!important;text-transform:uppercase!important;
+}
+#mobile-menu .sidebar-nav{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0 2px!important}
+#mobile-menu .sidebar-nav a{
+  display:flex!important;align-items:center!important;gap:13px!important;
+  min-height:52px!important;padding:0 15px!important;border-radius:15px!important;
+  border:1px solid transparent!important;background:rgba(255,255,255,.025)!important;
+  color:#aebdce!important;text-decoration:none!important;font-size:14px!important;font-weight:600!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease!important;
+}
+#mobile-menu .sidebar-nav a>i:first-child{width:20px!important;text-align:center!important;color:#7dd3fc!important;font-size:16px!important}
+#mobile-menu .sidebar-nav a:hover,#mobile-menu .sidebar-nav a[aria-current="page"]{
+  transform:translateX(-2px)!important;color:#f8fafc!important;
+  border-color:rgba(94,234,212,.23)!important;
+  background:linear-gradient(100deg,rgba(20,184,166,.17),rgba(99,102,241,.12))!important;
+  box-shadow:inset 3px 0 0 rgba(94,234,212,.8),0 8px 22px rgba(0,0,0,.13)!important;
+}
+#mobile-menu .sidebar-nav a[aria-current="page"]>i:first-child{color:#5eead4!important}
+#mobile-menu .sidebar-footer{
+  margin:26px 2px 0!important;padding:20px 8px 0!important;
+  border-top:1px solid rgba(148,163,184,.16)!important;
+}
+#mobile-menu .sidebar-footer a{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  min-height:48px!important;padding:10px 14px!important;border-radius:14px!important;
+  border:1px solid rgba(148,163,184,.2)!important;
+  background:linear-gradient(110deg,rgba(255,255,255,.08),rgba(255,255,255,.035))!important;
+  color:#dbeafe!important;font-weight:600!important;text-decoration:none!important;
+}
+#mobile-menu .sidebar-footer a:hover{border-color:rgba(94,234,212,.5)!important;background:rgba(20,184,166,.12)!important}
+@media(max-width:640px){
+  #site-topbar .topbar-inner{min-height:68px!important;padding:10px 16px!important}
+  #site-topbar .topbar-avatar{width:42px!important;height:42px!important;border-radius:14px!important}
+  #site-topbar .topbar-name{font-size:16px!important}
+  #mobile-menu.site-sidebar{padding:20px 15px max(20px,env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #mobile-menu-btn,#mobile-menu .sidebar-nav a{transition:none!important}
+}
+</style>
 </head>
 <body class="bg-sky-50/70 text-slate-900 dark:bg-github-dark dark:text-github-text font-sans antialiased min-h-screen transition-colors duration-200 selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
     <canvas id="lighthouse-background" aria-hidden="true"></canvas>
