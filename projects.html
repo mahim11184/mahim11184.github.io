@@ -29,7 +29,29 @@
         #lighthouse-background{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
         .no-scrollbar::-webkit-scrollbar{display:none}
         .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
-    </style>
+    
+/* Sidebar fit fix: keep all three destinations reachable on short screens */
+.site-sidebar{
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(103,232,249,.35) transparent;
+}
+.site-sidebar .sidebar-brand,
+.site-sidebar .sidebar-footer,
+.site-sidebar .relative.mx-4{flex-shrink:0}
+.site-sidebar .sidebar-nav{
+  flex-shrink:0!important;
+  gap:10px!important;
+  padding:18px 18px!important;
+}
+.site-sidebar .sidebar-nav a{
+  min-height:58px!important;
+  flex-shrink:0!important;
+}
+
+</style>
 <style>
 .site-sidebar{position:fixed;z-index:80;inset:0 0 0 auto;width:min(27rem,94vw);height:100vh;height:100dvh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(155deg,rgba(12,22,39,.99),rgba(8,12,23,.99) 58%,rgba(13,20,37,.99));border-left:1px solid rgba(103,232,249,.22);box-shadow:-28px 0 90px rgba(0,0,0,.58);backdrop-filter:blur(26px);transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .site-sidebar:before{content:"";position:absolute;inset:0 0 auto;height:16rem;pointer-events:none;background:radial-gradient(ellipse at 70% 0%,rgba(34,211,238,.22),transparent 65%),radial-gradient(ellipse at 10% 20%,rgba(99,102,241,.2),transparent 60%)}
