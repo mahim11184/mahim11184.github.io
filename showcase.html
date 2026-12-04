@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Projects Showcase | mahim11184</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #030712;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      /* Crucial for crisp pixel art scaling */
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Custom retro range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(15, 23, 42, 0.85);
+      height: 6px;
+      border-radius: 2px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background: #fbbf24;
+      border: 2px solid #020617;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      background: #fbbf24;
+      border: 2px solid #020617;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+  
+      html, body { min-height: 100%; overflow-x: hidden; }
+      body { background: transparent !important; }
+      #auroraCanvas {
+        position: fixed; inset: 0; z-index: 0;
+        width: 100vw; height: 100vh; pointer-events: auto;
+      }
+      .ambient-space-glow { display: none !important; }
+      #hud {
+        position: fixed; inset: auto 0 0 0;
+        height: auto; padding: 12px;
+        z-index: 30; pointer-events: none;
+      }
+      #hud > div:first-child { display: none !important; }
+      #controlsPanel { pointer-events: auto; margin: 0 auto; }
+      #btnShowHud { z-index: 40; }
+      main, footer { position: relative; z-index: 2; }
+      #toast { z-index: 50; }
+    </style>
+    
+<style id="merge-fixes">
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  body { position: relative; }
+  #auroraCanvas {
+    pointer-events: none !important;
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    width: 100vw !important;
+    height: 100svh !important;
+    z-index: 0 !important;
+  }
+  #hud, #btnShowHud, #controlsPanel {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  main, footer { position: relative; z-index: 2; }
+</style>
+
+<style>
+#auroraCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
+</style>
+<style>
+.site-sidebar{position:fixed;z-index:80;inset:0 0 0 auto;width:min(27rem,94vw);height:100vh;height:100dvh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(155deg,rgba(12,22,39,.99),rgba(8,12,23,.99) 58%,rgba(13,20,37,.99));border-left:1px solid rgba(103,232,249,.22);box-shadow:-28px 0 90px rgba(0,0,0,.58);backdrop-filter:blur(26px);transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.site-sidebar:before{content:"";position:absolute;inset:0 0 auto;height:16rem;pointer-events:none;background:radial-gradient(ellipse at 70% 0%,rgba(34,211,238,.22),transparent 65%),radial-gradient(ellipse at 10% 20%,rgba(99,102,241,.2),transparent 60%)}
+.site-sidebar.is-open{transform:translateX(0)}
+.sidebar-backdrop{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.72);opacity:0;pointer-events:none;transition:opacity .32s ease;backdrop-filter:blur(5px)}
+.sidebar-backdrop.is-open{opacity:1;pointer-events:auto}
+body.sidebar-open{overflow:hidden}
+.sidebar-brand{position:relative;display:flex;align-items:center;gap:14px;padding:34px 25px 27px;border-bottom:1px solid rgba(148,163,184,.15)}
+.sidebar-avatar{width:68px;height:68px;border-radius:22px;border:1px solid rgba(103,232,249,.55);box-shadow:0 0 0 5px rgba(34,211,238,.07),0 12px 35px rgba(6,182,212,.16);object-fit:cover}
+.sidebar-nav{position:relative;display:grid;gap:13px;padding:27px 18px}
+.sidebar-nav a{display:flex;align-items:center;gap:15px;min-height:68px;padding:0 20px;border:1px solid transparent;border-radius:17px;color:#cbd5e1;font-size:14px;font-weight:650;letter-spacing:.01em;transition:background .2s,border-color .2s,transform .2s,color .2s}
+.sidebar-nav a i{width:22px;text-align:center;color:#67e8f9;font-size:17px}
+.sidebar-nav a:hover,.sidebar-nav a:focus-visible{background:linear-gradient(100deg,rgba(8,145,178,.2),rgba(79,70,229,.13));border-color:rgba(103,232,249,.24);color:white;transform:translateX(3px);outline:none}
+.sidebar-nav a[aria-current="page"]{background:linear-gradient(100deg,rgba(8,145,178,.24),rgba(79,70,229,.16));border-color:rgba(103,232,249,.3);color:white}
+.sidebar-kicker{padding:0 22px;color:#64748b;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.sidebar-footer{position:relative;margin:auto 18px 24px;padding:21px;border:1px solid rgba(71,85,105,.55);border-radius:19px;background:linear-gradient(135deg,rgba(30,41,59,.72),rgba(15,23,42,.55))}
+.sidebar-footer a{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px;border-radius:13px;background:linear-gradient(100deg,#0891b2,#4f46e5);color:white;font-size:13px;font-weight:750;box-shadow:0 8px 24px rgba(8,145,178,.2)}
+#mobile-menu-btn{transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+#mobile-menu-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.18)}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){.site-sidebar,.sidebar-backdrop,.sidebar-nav a,#mobile-menu-btn{transition:none}}
+</style>
+
+<style id="sidebar-visible-upgrade">
+.site-sidebar{width:min(27rem,94vw)!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;inset:0 0 0 auto!important;border-radius:26px 0 0 26px!important;background:radial-gradient(ellipse at 85% 5%,rgba(34,211,238,.19),transparent 36%),radial-gradient(ellipse at 5% 40%,rgba(99,102,241,.16),transparent 38%),linear-gradient(160deg,#101d32 0%,#080e1c 56%,#10172a 100%)!important}
+.site-sidebar:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#22d3ee,#6366f1 48%,#a78bfa);opacity:.9;pointer-events:none}
+.sidebar-brand{padding:34px 25px 27px!important}
+.sidebar-avatar{width:68px!important;height:68px!important;border-radius:22px!important}
+.sidebar-nav{gap:13px!important;padding:27px 18px!important}
+.sidebar-nav a{min-height:68px!important;padding:0 20px!important;font-size:15px!important;background:rgba(148,163,184,.045);border-color:rgba(148,163,184,.09)}
+.sidebar-nav a i:first-child{width:25px!important;font-size:19px!important}
+.sidebar-nav a[aria-current="page"]{box-shadow:inset 3px 0 #22d3ee,0 8px 28px rgba(8,145,178,.1)!important}
+.sidebar-footer{margin:auto 18px 24px!important;padding:21px!important}
+.sidebar-footer a{min-height:48px!important}
+#mobile-menu-btn{width:48px!important;height:48px!important;border-radius:15px!important;border:1px solid rgba(103,232,249,.35)!important;background:linear-gradient(145deg,rgba(8,145,178,.22),rgba(79,70,229,.18))!important;box-shadow:0 5px 22px rgba(6,182,212,.12)!important}
+#mobile-menu-btn i{font-size:20px!important}
+@media(max-width:480px){.site-sidebar{width:94vw!important;border-radius:22px 0 0 22px!important}}
+@media(prefers-reduced-motion:reduce){.site-sidebar,.sidebar-backdrop,.sidebar-nav a{transition:none!important}}
+</style>
+
+<style id="topbar-premium-upgrade">
+/* Premium shared topbar */
+#site-topbar{
+ position:sticky!important;top:0!important;isolation:isolate;
+ background:linear-gradient(100deg,rgba(5,12,24,.94),rgba(10,18,34,.86) 48%,rgba(9,13,28,.94))!important;
+ border-bottom:1px solid rgba(103,232,249,.22)!important;
+ box-shadow:0 10px 35px rgba(2,8,23,.22),inset 0 1px 0 rgba(255,255,255,.055)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(155%)!important;backdrop-filter:blur(22px) saturate(155%)!important;
+}
+#site-topbar:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.8),rgba(129,140,248,.65),transparent);pointer-events:none}
+#site-topbar:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:min(42rem,70vw);height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.5),rgba(129,140,248,.45),transparent);filter:blur(2px);pointer-events:none}
+#site-topbar .topbar-inner{max-width:76rem!important;min-height:76px!important}
+#site-topbar .topbar-brand{gap:13px!important;text-decoration:none;outline-offset:6px}
+#site-topbar .topbar-avatar{width:44px!important;height:44px!important;border-radius:15px!important;border:1px solid rgba(103,232,249,.65)!important;box-shadow:0 0 0 4px rgba(34,211,238,.075),0 7px 22px rgba(34,211,238,.2)!important;transition:transform .25s ease,box-shadow .25s ease!important}
+#site-topbar .topbar-brand:hover .topbar-avatar{transform:rotate(-5deg) scale(1.06);box-shadow:0 0 0 5px rgba(34,211,238,.11),0 9px 28px rgba(34,211,238,.3)!important}
+#site-topbar .topbar-name{font-size:clamp(15px,2vw,18px)!important;letter-spacing:.035em!important;background:linear-gradient(100deg,#fff 15%,#a5f3fc 70%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#site-topbar .topbar-tag{display:block;font:600 9px/1.2 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(148,163,184,.78);margin-top:3px}
+#site-topbar #mobile-menu-btn{width:46px!important;height:46px!important;border-radius:15px!important;border:1px solid rgba(103,232,249,.28)!important;background:linear-gradient(145deg,rgba(30,41,59,.94),rgba(15,23,42,.9))!important;color:#cffafe!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 18px rgba(2,8,23,.24)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+#site-topbar #mobile-menu-btn:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.75)!important;box-shadow:0 0 0 4px rgba(34,211,238,.09),0 8px 24px rgba(34,211,238,.14)!important}
+#site-topbar #mobile-menu-btn:active{transform:scale(.94)}
+#site-topbar #mobile-menu-btn i{font-size:19px!important}
+@media(max-width:480px){#site-topbar .topbar-inner{min-height:68px!important;padding-left:16px!important;padding-right:16px!important}#site-topbar .topbar-avatar{width:40px!important;height:40px!important;border-radius:13px!important}#site-topbar #mobile-menu-btn{width:43px!important;height:43px!important}}
+@media(prefers-reduced-motion:reduce){#site-topbar *{transition:none!important}}
+</style>
+
+<style id="clean-sidebar-final">
+/* Clean, compact hamburger and unmistakable creator avatar */
+#site-topbar #mobile-menu-btn{
+ width:44px!important;height:44px!important;min-width:44px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:1px solid rgba(148,163,184,.24)!important;border-radius:13px!important;
+ background:rgba(15,23,42,.88)!important;color:#e2e8f0!important;
+ box-shadow:0 4px 16px rgba(0,0,0,.22)!important;
+}
+#site-topbar #mobile-menu-btn i{font-size:18px!important;color:#a5f3fc!important}
+#site-topbar #mobile-menu-btn:hover{transform:none!important;border-color:rgba(103,232,249,.65)!important;background:#17243a!important;box-shadow:0 0 0 3px rgba(34,211,238,.08)!important}
+#site-topbar #mobile-menu-btn:active{transform:scale(.96)!important}
+#site-topbar .topbar-avatar{
+ display:block!important;object-fit:cover!important;object-position:center!important;
+ border-radius:50%!important;border:2px solid #67e8f9!important;
+ background:#111827!important;box-shadow:0 0 0 3px rgba(34,211,238,.12),0 5px 18px rgba(34,211,238,.18)!important;
+}
+.site-sidebar .sidebar-brand{gap:16px!important;align-items:center!important}
+.site-sidebar .sidebar-avatar{
+ display:block!important;flex:0 0 68px!important;width:68px!important;height:68px!important;
+ object-fit:cover!important;object-position:center!important;border-radius:50%!important;
+ border:2px solid #67e8f9!important;background:#111827!important;
+ box-shadow:0 0 0 4px rgba(34,211,238,.12),0 8px 24px rgba(34,211,238,.18)!important;
+}
+@media(max-width:480px){
+ #site-topbar #mobile-menu-btn{width:42px!important;height:42px!important;min-width:42px!important}
+ .site-sidebar .sidebar-brand{padding:26px 20px 22px!important}
+ .site-sidebar .sidebar-avatar{width:60px!important;height:60px!important;flex-basis:60px!important}
+}
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-fuchsia-500 selection:text-white overflow-x-hidden relative">
+    <header id="site-topbar" class="sticky top-0 z-50 border-b border-slate-700/70 bg-[#0a0c10]/80 backdrop-blur-xl">
+        <div class="topbar-inner max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="topbar-brand flex min-w-0 items-center gap-3 group">
+                    <img src="https://github.com/mahim11184.png?size=96" alt="mahim11184 GitHub profile picture" class="topbar-avatar h-10 w-10 rounded-xl border border-cyan-400/40 object-cover shadow-lg shadow-cyan-500/20" referrerpolicy="no-referrer">
+                    <span class="min-w-0"><span class="topbar-name block truncate font-mono text-base font-bold tracking-tight text-white sm:text-lg">mahim11184</span><span class="topbar-tag">Personal space · Projects & builds</span></span>
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Open navigation sidebar" aria-expanded="false" aria-controls="mobile-menu" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-700 bg-slate-800/90 text-slate-100 transition hover:border-cyan-400/60 hover:bg-slate-700">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="mobile-menu" class="site-sidebar" aria-hidden="true" aria-label="Main navigation">
+  <div class="sidebar-brand">
+    <img src="https://github.com/mahim11184.png?size=160" alt="mahim11184 GitHub profile picture" class="sidebar-avatar" referrerpolicy="no-referrer">
+    <div class="min-w-0 flex-1"><div class="font-mono text-base font-extrabold tracking-tight text-white">mahim11184</div><div class="mt-1 flex items-center gap-2 text-xs text-slate-400"><span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span> GitHub creator profile</div></div>
+    <button id="sidebar-close-btn" type="button" aria-label="Close navigation sidebar" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-700/70 bg-slate-800/70 text-slate-300 transition hover:border-cyan-400/50 hover:bg-slate-700 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+  </div>
+  <div class="relative mx-4 mt-5 rounded-2xl border border-cyan-400/15 bg-gradient-to-br from-cyan-400/10 via-indigo-500/10 to-transparent p-4">
+    <div class="font-mono text-[10px] uppercase tracking-[.22em] text-cyan-300">Welcome back</div><div class="mt-2 text-lg font-extrabold tracking-tight text-white">Explore my corner<br>of the internet.</div><div class="mt-2 text-xs leading-relaxed text-slate-400">Projects, experiments and things I build.</div>
+    <div class="pointer-events-none absolute -right-2 -top-2 h-20 w-20 rounded-full border border-cyan-300/10"></div><div class="pointer-events-none absolute right-3 top-5 h-12 w-12 rounded-full border border-indigo-300/15"></div>
+  </div>
+  <div class="sidebar-kicker mt-7">Navigation</div>
+  <nav class="sidebar-nav">
+    <a href="index.html" data-sidebar-page="home"><i class="fa-solid fa-house"></i><span class="flex-1">Home</span><i class="fa-solid fa-arrow-right !w-auto !text-xs !text-slate-500"></i></a>
+    <a href="projects.html" data-sidebar-page="projects"><i class="fa-solid fa-cubes-stacked"></i><span class="flex-1">Projects</span><i class="fa-solid fa-arrow-right !w-auto !text-xs !text-slate-500"></i></a>
+    <a href="showcase.html" data-sidebar-page="showcase"><i class="fa-solid fa-palette"></i><span class="flex-1">Web Showcase</span><i class="fa-solid fa-arrow-right !w-auto !text-xs !text-slate-500"></i></a>
+  </nav>
+  <div class="sidebar-footer"><div class="mb-3 text-center text-xs text-slate-400">Want to see the source?</div><a href="https://github.com/mahim11184" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github text-base"></i> Visit GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></div>
+</aside>
+    <canvas id="auroraCanvas" aria-label="Animated pixelated night scenery"></canvas>
+    <div id="hud" class="fixed inset-0 pointer-events-none flex flex-col justify-between p-4 sm:p-6 z-10 transition-opacity duration-300">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="pointer-events-auto bg-slate-950/75 backdrop-blur-md border border-sky-400/25 rounded-lg px-4 py-3 shadow-2xl">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block w-2.5 h-2.5 bg-sky-300 animate-pulse"></span>
+            <h1 class="pixel-font text-xs sm:text-sm text-sky-200 tracking-wider">NIGHT LIGHT PILLARS</h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-300/80 mt-1.5">Click or drag anywhere to ignite new light pillars</p>
+        </div>
+        <div class="pointer-events-auto flex items-center gap-2">
+          <button id="btnShootingStar" title="Trigger Shooting Star" class="bg-slate-950/75 border border-sky-400/30 text-sky-200 text-xs px-3 py-2.5 rounded-lg">✦ Shooting Star</button>
+          <button id="btnRegenerate" title="Generate New Night Scene" class="bg-slate-950/75 border border-sky-400/30 text-sky-200 text-xs px-3 py-2.5 rounded-lg">↻ New Scene</button>
+          <button id="btnToggleHud" title="Hide Controls" class="bg-slate-950/75 border border-slate-600/40 text-slate-300 text-xs px-3 py-2.5 rounded-lg">Hide UI</button>
+        </div>
+      </div>
+      <div id="controlsPanel" class="pointer-events-auto self-center w-full max-w-2xl bg-slate-950/80 backdrop-blur-md border border-sky-400/25 rounded-xl p-3.5 sm:p-4 shadow-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+          <div><div class="flex justify-between text-xs text-slate-300 mb-1.5"><span class="font-medium text-sky-200">Pixel Size</span><span id="valPixel" class="font-mono text-amber-300">3px</span></div><input id="ctrlPixel" type="range" min="2" max="8" step="1" value="3" class="w-full"></div>
+          <div><div class="flex justify-between text-xs text-slate-300 mb-1.5"><span class="font-medium text-sky-200">Crystal Drift</span><span id="valSpeed" class="font-mono text-amber-300">1.0x</span></div><input id="ctrlSpeed" type="range" min="0" max="2.5" step="0.1" value="1.0" class="w-full"></div>
+          <div><div class="flex justify-between text-xs text-slate-300 mb-1.5"><span class="font-medium text-sky-200">Pillar Intensity</span><span id="valIntensity" class="font-mono text-amber-300">100%</span></div><input id="ctrlIntensity" type="range" min="0.4" max="1.5" step="0.05" value="1.0" class="w-full"></div>
+        </div>
+      </div>
+    </div>
+    <button id="btnShowHud" class="hidden fixed bottom-4 right-4 z-40 bg-slate-950/80 border border-sky-400/30 text-sky-200 text-xs px-3 py-2 rounded-lg">Show UI</button>
+
+
+    <!-- Ambient Space Glow Orbs (Pure Tailwind) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-fuchsia-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-cyan-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-medium text-fuchsia-300 mb-6 shadow-inner">
+                <i class="fa-solid fa-layer-group text-amber-400"></i>
+                <span>Interactive Showcase &amp; Arcade</span>
+            </div>
+            
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tight">
+                <span class="bg-gradient-to-r from-fuchsia-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">
+                    HTML5 and Web Projects
+                </span>
+            </h1>
+            
+            <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                Explore interactive browser builds, experiments, web art, and games—hosted live and ready to launch.
+            </p>
+        </section>
+
+        <!-- Filter & Stats Bar -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-800/80">
+            <div class="flex items-center gap-2 flex-wrap" id="filter-buttons">
+                <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/25 transition-all">
+                    All (<span id="count-all">1</span>)
+                </button>
+                <button onclick="filterProjects('experiments')" data-filter="experiments" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition-all">
+                    <i class="fa-solid fa-flask mr-1.5 text-amber-400"></i>Experiments
+                </button>
+                <button onclick="filterProjects('outside-github')" data-filter="outside-github" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition-all">
+                    <i class="fa-solid fa-globe mr-1.5 text-cyan-400"></i>Outside GitHub
+                </button>
+                <button onclick="filterProjects('web-art')" data-filter="web-art" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition-all">
+                    <i class="fa-solid fa-palette mr-1.5 text-pink-400"></i>Web Art
+                </button>
+                <button onclick="filterProjects('games')" data-filter="games" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition-all">
+                    <i class="fa-solid fa-gamepad mr-1.5 text-emerald-400"></i>Games
+                </button>
+            </div>
+
+            <div class="text-xs text-slate-500 flex items-center gap-2">
+                <i class="fa-solid fa-rocket text-cyan-400"></i>
+                <span>Click any card to launch the live site</span>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <section id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Cards are dynamically rendered via JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-900 bg-slate-950/80 backdrop-blur-md mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-semibold text-slate-300">HTML5 and Web Projects</span>
+                <span>&bull;</span>
+                <span>Outside GitHub &amp; Games</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-fuchsia-500/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+            <div class="w-7 h-7 rounded-lg bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <span id="toast-message">Link copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        // Showcase Data featuring Flappy Nyan
+        const projects = [
+            {
+                id: 'flappy-nyan',
+                title: 'Flappy Nyan',
+                url: 'https://flappy9an.netlify.app',
+                displayUrl: 'flappy9an.netlify.app',
+                categories: ['outside-github', 'games'],
+                badge: 'Outside GitHub • Games',
+                description: 'Blast through cosmic obstacles with a rainbow trail! A super fun, fast-paced arcade mashup combining classic tap-to-fly reflex gameplay with iconic Nyan Cat energy.',
+                tags: ['Outside GitHub', 'Games', 'HTML5 Canvas', 'Netlify Hosted'],
+                featured: true,
+                platform: 'Netlify'
+            },
+            {
+                id: 'pixelated-arts',
+                title: 'Pixelated Arts',
+                url: 'https://mahim11184.github.io/pixelated_arts/',
+                displayUrl: 'mahim11184.github.io/pixelated_arts',
+                categories: ['web-art', 'outside-github'],
+                badge: 'GitHub Pages • Pixel Art',
+                description: 'Explore a little universe of atmospheric pixel-art scenes. Preview Light Pillars, Coastal Lighthouse, Aurora Borealis and Pond Water, with clean previews, optional controls and fullscreen viewing.',
+                tags: ['Pixel Art', 'Interactive Gallery', 'HTML5 Canvas', 'GitHub Pages'],
+                featured: false,
+                platform: 'GitHub Pages'
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Custom SVG Artwork for Flappy Nyan Card Banner
+        function getFlappyNyanArtwork() {
+            return `
+            <svg viewBox="0 0 600 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#090d16"/>
+                        <stop offset="50%" stop-color="#171033"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#10b981"/>
+                        <stop offset="50%" stop-color="#34d399"/>
+                        <stop offset="100%" stop-color="#059669"/>
+                    </linearGradient>
+                </defs>
+                <!-- Deep Space Sky -->
+                <rect width="600" height="220" fill="url(#spaceBg)"/>
+                
+                <!-- Twinkling Pixel Stars -->
+                <g fill="#ffffff" opacity="0.85">
+                    <rect x="45" y="30" width="4" height="4" rx="1"/>
+                    <rect x="130" y="65" width="3" height="3" rx="1"/>
+                    <rect x="210" y="25" width="5" height="5" rx="1" fill="#fde047"/>
+                    <rect x="340" y="40" width="4" height="4" rx="1"/>
+                    <rect x="520" y="35" width="5" height="5" rx="1" fill="#38bdf8"/>
+                    <rect x="555" y="140" width="4" height="4" rx="1"/>
+                    <rect x="80" y="175" width="4" height="4" rx="1" fill="#f472b6"/>
+                    <rect x="290" y="185" width="3" height="3" rx="1"/>
+                </g>
+
+                <!-- Flappy Pipes (Right side obstacle) -->
+                <g>
+                    <!-- Top Pipe -->
+                    <rect x="445" y="0" width="48" height="62" fill="url(#pipeGrad)"/>
+                    <rect x="440" y="54" width="58" height="14" rx="3" fill="#047857" stroke="#6ee7b7" stroke-width="1.5"/>
+                    <!-- Bottom Pipe -->
+                    <rect x="445" y="152" width="48" height="68" fill="url(#pipeGrad)"/>
+                    <rect x="440" y="146" width="58" height="14" rx="3" fill="#047857" stroke="#6ee7b7" stroke-width="1.5"/>
+                </g>
+
+                <!-- Wavy Rainbow Trail -->
+                <g transform="translate(0, 8)">
+                    <path d="M 0 82 Q 45 72, 90 82 T 180 82 T 270 82" stroke="#ef4444" stroke-width="8" fill="none"/>
+                    <path d="M 0 90 Q 45 80, 90 90 T 180 90 T 270 90" stroke="#f97316" stroke-width="8" fill="none"/>
+                    <path d="M 0 98 Q 45 88, 90 98 T 180 98 T 270 98" stroke="#eab308" stroke-width="8" fill="none"/>
+                    <path d="M 0 106 Q 45 96, 90 106 T 180 106 T 270 106" stroke="#22c55e" stroke-width="8" fill="none"/>
+                    <path d="M 0 114 Q 45 104, 90 114 T 180 114 T 270 114" stroke="#3b82f6" stroke-width="8" fill="none"/>
+                    <path d="M 0 122 Q 45 112, 90 122 T 180 122 T 270 122" stroke="#a855f7" stroke-width="8" fill="none"/>
+                </g>
+
+                <!-- Nyan Pop-Tart Cat Character -->
+                <g transform="translate(245, 78)">
+                    <!-- Paws -->
+                    <rect x="6" y="46" width="10" height="8" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="44" y="46" width="10" height="8" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                    <!-- Pastry Base -->
+                    <rect x="4" y="4" width="54" height="44" rx="8" fill="#fcd34d" stroke="#1e293b" stroke-width="2.5"/>
+                    <!-- Strawberry Frosting -->
+                    <rect x="9" y="9" width="44" height="34" rx="5" fill="#f472b6"/>
+                    <!-- Sprinkles -->
+                    <circle cx="16" cy="16" r="2" fill="#e11d48"/>
+                    <circle cx="28" cy="14" r="2" fill="#e11d48"/>
+                    <circle cx="18" cy="28" r="2" fill="#e11d48"/>
+                    <circle cx="26" cy="35" r="2" fill="#e11d48"/>
+                    <!-- Cat Head -->
+                    <g transform="translate(34, 14)">
+                        <!-- Ears -->
+                        <polygon points="2,6 6,-4 12,4" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                        <polygon points="22,4 28,-4 32,6" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                        <!-- Face -->
+                        <rect x="0" y="4" width="34" height="26" rx="8" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Eyes -->
+                        <circle cx="10" cy="15" r="2.5" fill="#0f172a"/>
+                        <circle cx="9" cy="14" r="0.9" fill="#ffffff"/>
+                        <circle cx="25" cy="15" r="2.5" fill="#0f172a"/>
+                        <circle cx="24" cy="14" r="0.9" fill="#ffffff"/>
+                        <!-- Rosy Cheeks -->
+                        <circle cx="6" cy="20" r="2.5" fill="#fb7185"/>
+                        <circle cx="29" cy="20" r="2.5" fill="#fb7185"/>
+                        <!-- Smile -->
+                        <path d="M 14 20 Q 17 23 20 20" stroke="#0f172a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </svg>`;
+        }
+
+        // Dedicated artwork for Pixelated Arts
+        function getPixelatedArtsArtwork() {
+            return `
+            <div class="w-full h-full relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
+                <div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(#c4b5fd 1px, transparent 1px); background-size: 18px 18px;"></div>
+                <div class="absolute -top-10 left-10 w-40 h-40 rounded-full bg-cyan-400/20 blur-3xl"></div>
+                <div class="absolute top-8 right-12 w-36 h-36 rounded-full bg-violet-400/20 blur-3xl"></div>
+                <svg viewBox="0 0 600 220" class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="470" cy="52" r="25" fill="#dbeafe" opacity=".9"/>
+                    <path d="M0 155 L85 95 L145 145 L220 72 L305 150 L380 92 L455 150 L525 82 L600 145 V220 H0Z" fill="#312e81"/>
+                    <path d="M0 180 L90 130 L160 177 L260 112 L350 180 L440 125 L520 175 L600 130 V220 H0Z" fill="#1e293b"/>
+                    <g fill="#67e8f9" opacity=".9">
+                        <rect x="115" y="90" width="5" height="5"/><rect x="170" y="52" width="4" height="4"/>
+                        <rect x="300" y="42" width="5" height="5"/><rect x="390" y="65" width="4" height="4"/>
+                        <rect x="535" y="32" width="5" height="5"/>
+                    </g>
+                    <g opacity=".9">
+                        <rect x="68" y="153" width="7" height="52" fill="#22d3ee"/>
+                        <rect x="82" y="140" width="7" height="65" fill="#a78bfa"/>
+                        <rect x="96" y="160" width="7" height="45" fill="#f0abfc"/>
+                    </g>
+                    <path d="M0 203 Q80 190 160 203 T320 203 T480 203 T640 203" fill="none" stroke="#67e8f9" stroke-width="3" opacity=".6"/>
+                </svg>
+                <div class="absolute bottom-4 left-5">
+                    <div class="text-[10px] tracking-[.35em] uppercase text-cyan-200/80 mb-1">A little universe of</div>
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-white drop-shadow-lg">PIXELATED ARTS</div>
+                </div>
+                <div class="absolute top-4 right-4 rounded-full border border-cyan-200/30 bg-slate-950/60 px-3 py-1 text-[10px] tracking-widest text-cyan-100">ART GALLERY</div>
+            </div>`;
+        }
+
+        // Generic Artwork for User-Added Projects
+        function getCustomArtwork(title) {
+            return `
+            <div class="w-full h-full bg-gradient-to-br from-indigo-950 via-slate-900 to-fuchsia-950 flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#e879f9_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="text-center px-6 relative z-10">
+                    <div class="w-12 h-12 rounded-2xl bg-fuchsia-500/20 border border-fuchsia-500/40 flex items-center justify-center mx-auto mb-3 text-fuchsia-300">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-lg text-white/90 tracking-wide">${escapeHTML(title)}</span>
+                </div>
+            </div>`;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Render Project Cards
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const filtered = currentFilter === 'all' 
+                ? projects 
+                : projects.filter(p => (p.categories || []).includes(currentFilter));
+
+            document.getElementById('count-all').textContent = projects.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-slate-900/50 border border-slate-800/80 rounded-2xl">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-600 mb-3"></i>
+                        <p class="text-slate-400 text-sm">No projects in this category yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(project => `
+                <article class="group relative bg-slate-900/80 backdrop-blur-md border ${project.featured ? 'border-fuchsia-500/40 shadow-xl shadow-fuchsia-950/30 lg:col-span-2' : 'border-slate-800'} rounded-2xl overflow-hidden hover:border-fuchsia-500/70 transition-all duration-300 flex flex-col ${project.featured ? 'md:flex-row' : ''}">
+                    
+                    <!-- Visual Banner -->
+                    <a href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer" class="block relative ${project.featured ? 'md:w-1/2 h-56 md:h-auto' : 'h-48 w-full'} bg-slate-950 overflow-hidden shrink-0">
+                        ${project.id === 'pixelated-arts' ? getPixelatedArtsArtwork() : getFlappyNyanArtwork()}
+                        
+                        <!-- Top Floating Badge -->
+                        <div class="absolute top-3 left-3 flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-950/85 backdrop-blur-md text-fuchsia-300 border border-fuchsia-500/30 shadow-md">
+                                <i class="fa-solid fa-star text-amber-400 mr-1"></i>${escapeHTML(project.badge || 'Live App')}
+                            </span>
+                        </div>
+
+                        <!-- Hover Launch Overlay -->
+                        <div class="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-sm backdrop-blur-[2px]">
+                            <span class="px-4 py-2.5 rounded-xl bg-fuchsia-600 shadow-lg shadow-fuchsia-600/40 flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                                <i class="fa-solid fa-rocket"></i>
+                                Launch Project
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Card Content -->
+                    <div class="p-6 sm:p-7 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex items-start justify-between gap-4 mb-2">
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-fuchsia-300 transition-colors">
+                                    ${escapeHTML(project.title)}
+                                </h2>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                                    ${escapeHTML(project.platform || 'Web')}
+                                </span>
+                            </div>
+
+                            <!-- Direct URL Pill -->
+                            <div class="mb-4 flex items-center gap-2">
+                                <a href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-mono text-fuchsia-400 hover:text-fuchsia-300 underline decoration-fuchsia-500/40 underline-offset-4 truncate">
+                                    ${escapeHTML(project.displayUrl || project.url)}
+                                </a>
+                                <button onclick="copyLink('${escapeHTML(project.url)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" title="Copy URL">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                                ${escapeHTML(project.description)}
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${(project.tags || []).map(tag => `
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700/70">
+                                        ${escapeHTML(tag)}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80">
+                                <a href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-fuchsia-600 via-pink-600 to-cyan-600 hover:from-fuchsia-500 hover:to-cyan-500 text-white shadow-lg shadow-fuchsia-600/25 transition-all active:scale-95">
+                                    <span>${project.id === 'pixelated-arts' ? 'Visit Now' : 'Play Now'}</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+
+                                <button onclick="copyLink('${escapeHTML(project.url)}')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all active:scale-95">
+                                    <i class="fa-regular fa-copy text-cyan-400 text-xs"></i>
+                                    <span>Copy Link</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Category Filter Logic
+        function filterProjects(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/25 transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition-all';
+                }
+            });
+            renderProjects();
+        }
+
+        // Clipboard Copy using execCommand for broad iframe compatibility
+        function copyLink(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied ' + text + ' to clipboard!');
+            } catch (err) {
+                showToast('Could not copy link');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initial Render
+        renderProjects();
+    </script>
+<script>
+
+    /**
+     * Pixelated Atmospheric Light Pillars Night Scenery
+     * Renders vertical ice-crystal light columns rising into a starry winter sky.
+     */
+    const canvas = document.getElementById('auroraCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Offscreen low-res pixel buffer
+    const buffer = document.createElement('canvas');
+    const bCtx = buffer.getContext('2d', { alpha: false });
+
+    // Configuration state
+    const config = {
+      pixelSize: 3,
+      speed: 1.0,
+      intensity: 1.0
+    };
+
+    let width = 0;
+    let height = 0;
+    let horizonY = 0;
+    let time = 0;
+    let lastTimestamp = 0;
+
+    // Scene elements
+    let stars = [];
+    let shootingStars = [];
+    let backMountains = [];
+    let midMountains = [];
+    let pineTrees = [];
+    let moon = null;
+    let lightPillars = [];
+    let temporaryPillars = [];
+
+    // 4x4 Bayer Dithering Matrix for authentic retro pixel art shading
+    const bayer4x4 = [
+      [ 0,  8,  2, 10],
+      [12,  4, 14,  6],
+      [ 3, 11,  1,  9],
+      [15,  7, 13,  5]
+    ];
+
+    // Luminous winter light pillar color palettes (ice cyan, warm amber, arctic indigo, violet, teal)
+    const pillarPalettes = [
+      { core: [230, 252, 255], glow: [56, 189, 248] },   // Ice Cyan
+      { core: [255, 248, 220], glow: [251, 191, 36] },   // Warm Gold Streetlamp
+      { core: [224, 242, 254], glow: [99, 102, 241] },   // Arctic Indigo-Blue
+      { core: [245, 235, 255], glow: [192, 132, 252] },  // Frost Violet
+      { core: [220, 255, 245], glow: [45, 212, 191] }    // Glacial Teal
+    ];
+
+    /**
+     * Resize the low-resolution buffer based on viewport and pixelSize
+     */
+    function resize() {
+      const targetW = Math.max(120, Math.floor(canvas.width / config.pixelSize));
+      const targetH = Math.max(80, Math.floor(canvas.height / config.pixelSize));
+
+      if (targetW !== width || targetH !== height) {
+        width = targetW;
+        height = targetH;
+        buffer.width = width;
+        buffer.height = height;
+        horizonY = Math.floor(height * 0.72);
+        generateWorld();
+      }
+    }
+
+    /**
+     * Procedurally generates stars, layered mountains, pine trees, crescent moon, and light pillars
+     */
+    function generateWorld() {
+      // 1. Generate twinkling stars
+      stars = [];
+      const starCount = Math.floor((width * horizonY) / 105);
+      const starColors = ['#ffffff', '#e0f2fe', '#fef08a', '#bae6fd', '#ddd6fe'];
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.floor(Math.random() * width),
+          y: Math.floor(Math.random() * (horizonY - 6)),
+          size: Math.random() > 0.88 ? 2 : 1,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 1.5 + Math.random() * 3.5,
+          color: starColors[Math.floor(Math.random() * starColors.length)],
+          baseAlpha: 0.4 + Math.random() * 0.6
+        });
+      }
+
+      // 2. Generate two mountain ridge layers via midpoint displacement
+      backMountains = generateRidge(width, horizonY * 0.24, horizonY * 0.08, 0.52);
+      midMountains = generateRidge(width, horizonY * 0.14, horizonY * 0.04, 0.48);
+
+      // 3. Generate continuous pine forest along the shoreline
+      pineTrees = [];
+      for (let x = 2; x < width - 2; x += 2) {
+        if (Math.random() > 0.14) {
+          pineTrees.push({
+            x,
+            height: 6 + Math.floor(Math.random() * 14),
+            width: 3 + Math.floor(Math.random() * 4),
+            swayOffset: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      // 4. Place a luminous crescent moon in the upper sky
+      moon = {
+        x: Math.floor(width * (0.16 + Math.random() * 0.25)),
+        y: Math.floor(horizonY * (0.16 + Math.random() * 0.14)),
+        radius: Math.max(5, Math.min(10, Math.floor(Math.min(width, horizonY) * 0.045)))
+      };
+
+      // 5. Generate dense, atmospheric vertical Light Pillars across the entire horizon
+      lightPillars = [];
+      const pillarCount = Math.max(36, Math.floor(width / 5));
+      for (let i = 0; i < pillarCount; i++) {
+        // Distribute evenly across the width with slight jitter so there are no empty gaps
+        const t = (i + 0.5) / pillarCount;
+        const jitter = (Math.random() - 0.5) * (width / pillarCount) * 1.4;
+        const px = Math.max(2, Math.min(width - 3, Math.floor(t * width + jitter)));
+        const palette = pillarPalettes[Math.floor(Math.random() * pillarPalettes.length)];
+        const isTall = Math.random() > 0.25;
+        lightPillars.push({
+          x: px,
+          baseY: horizonY - Math.floor(Math.random() * 3),
+          height: horizonY * (isTall ? (0.58 + Math.random() * 0.40) : (0.32 + Math.random() * 0.30)),
+          halfWidth: isTall ? (1.6 + Math.random() * 2.2) : (1.1 + Math.random() * 1.5),
+          brightness: (isTall ? 0.68 : 0.48) + Math.random() * 0.42,
+          phase: Math.random() * Math.PI * 2,
+          shimmerSpeed: 1.2 + Math.random() * 2.2,
+          palette
+        });
+      }
+      temporaryPillars = [];
+    }
+
+    /**
+     * Generates a jagged pixel mountain heightmap
+     */
+    function generateRidge(len, maxAmp, minAmp, roughness) {
+      const points = new Array(len).fill(0);
+      const step = Math.max(8, Math.floor(len / 8));
+      for (let i = 0; i < len; i += step) {
+        points[i] = minAmp + Math.random() * (maxAmp - minAmp);
+      }
+      points[len - 1] = minAmp + Math.random() * (maxAmp - minAmp);
+
+      let currStep = step;
+      let scale = (maxAmp - minAmp) * roughness;
+      while (currStep > 1) {
+        const half = Math.floor(currStep / 2);
+        for (let i = half; i < len; i += currStep) {
+          const left = points[i - half];
+          const right = points[Math.min(len - 1, i + half)];
+          points[i] = Math.max(2, (left + right) * 0.5 + (Math.random() - 0.5) * scale);
+        }
+        currStep = half;
+        scale *= roughness;
+      }
+      return points.map(v => Math.round(v));
+    }
+
+    /**
+     * Spawns an interactive temporary light pillar where the user clicks or drags
+     */
+    function spawnInteractivePillar(px, py) {
+      const clampedX = Math.max(2, Math.min(width - 3, Math.round(px)));
+      const desiredHeight = Math.max(horizonY * 0.35, Math.min(horizonY * 0.96, horizonY - py + 12));
+      const palette = pillarPalettes[Math.floor(Math.random() * pillarPalettes.length)];
+
+      temporaryPillars.push({
+        x: clampedX,
+        baseY: horizonY,
+        height: desiredHeight,
+        halfWidth: 1.8 + Math.random() * 1.4,
+        brightness: 1.15,
+        phase: Math.random() * Math.PI * 2,
+        shimmerSpeed: 3.0,
+        palette,
+        life: 1.0,
+        decay: 0.24
+      });
+
+      if (temporaryPillars.length > 18) {
+        temporaryPillars.shift();
+      }
+    }
+
+    /**
+     * Evaluates the combined RGB glow of all vertical light pillars at sky pixel (x, y)
+     */
+    function sampleLightPillars(x, y, t) {
+      let rSum = 0;
+      let gSum = 0;
+      let bSum = 0;
+
+      const allPillars = lightPillars.concat(temporaryPillars);
+
+      for (let i = 0; i < allPillars.length; i++) {
+        const p = allPillars[i];
+        const dy = p.baseY - y;
+        if (dy < -1 || dy > p.height) continue;
+
+        const dx = Math.abs(x - p.x);
+        const maxSpan = p.halfWidth * 3.2;
+        if (dx > maxSpan) continue;
+
+        const hRatio = Math.max(0, dy / p.height);
+        const verticalFade = Math.pow(1 - hRatio, 1.35);
+        const crystalBands = 0.78 + 0.22 * Math.sin(y * 0.35 - t * p.shimmerSpeed * 1.8 + p.phase);
+        const pulse = 0.78 + 0.22 * Math.sin(t * p.shimmerSpeed + p.phase);
+        const lifeMult = p.life !== undefined ? Math.min(1, p.life * 1.4) : 1.0;
+
+        const coreFalloff = Math.exp(-(dx * dx) / (p.halfWidth * p.halfWidth * 0.65));
+        const haloFalloff = Math.exp(-(dx * dx) / (p.halfWidth * p.halfWidth * 3.8)) * 0.42;
+
+        const totalGlow = (coreFalloff + haloFalloff) * verticalFade * crystalBands * pulse * p.brightness * lifeMult * config.intensity;
+
+        if (totalGlow > 0.01) {
+          const coreMix = Math.min(1, coreFalloff * verticalFade * 1.15);
+          const pr = p.palette.glow[0] * (1 - coreMix) + p.palette.core[0] * coreMix;
+          const pg = p.palette.glow[1] * (1 - coreMix) + p.palette.core[1] * coreMix;
+          const pb = p.palette.glow[2] * (1 - coreMix) + p.palette.core[2] * coreMix;
+
+          rSum += pr * totalGlow;
+          gSum += pg * totalGlow;
+          bSum += pb * totalGlow;
+        }
+      }
+
+      return [rSum, gSum, bSum];
+    }
+
+    /**
+     * Spawns a pixel shooting star streaking across the upper night sky
+     */
+    function spawnShootingStar() {
+      const startX = Math.floor(width * (0.1 + Math.random() * 0.8));
+      const startY = Math.floor(horizonY * (0.04 + Math.random() * 0.26));
+      const dir = startX > width * 0.5 ? -1 : 1;
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: dir * (70 + Math.random() * 60),
+        vy: 25 + Math.random() * 25,
+        life: 1.0,
+        decay: 1.2 + Math.random() * 0.6,
+        length: 8 + Math.floor(Math.random() * 8)
+      });
+    }
+
+    /**
+     * Draws a crisp pixelated crescent moon with a soft atmospheric halo
+     */
+    function drawMoon(ctx, m) {
+      if (!m) return;
+      const r = m.radius;
+
+      // Soft outer moonlight halo
+      for (let dy = -r - 4; dy <= r + 4; dy++) {
+        for (let dx = -r - 4; dx <= r + 4; dx++) {
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > r && dist <= r + 4) {
+            const alpha = (1 - (dist - r) / 4) * 0.16;
+            ctx.fillStyle = `rgba(224, 242, 254, ${alpha.toFixed(3)})`;
+            ctx.fillRect(m.x + dx, m.y + dy, 1, 1);
+          }
+        }
+      }
+
+      // Crescent disc (circle minus offset shadow circle)
+      const cutOffsetX = Math.max(2, Math.round(r * 0.48));
+      const cutOffsetY = -Math.max(1, Math.round(r * 0.18));
+      const cutR = r * 0.88;
+
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          const dMain = Math.sqrt(dx * dx + dy * dy);
+          const dCut = Math.sqrt((dx - cutOffsetX) * (dx - cutOffsetX) + (dy - cutOffsetY) * (dy - cutOffsetY));
+          if (dMain <= r && dCut > cutR) {
+            ctx.fillStyle = dMain > r - 1.2 ? '#bae6fd' : '#fef9c3';
+            ctx.fillRect(m.x + dx, m.y + dy, 1, 1);
+          }
+        }
+      }
+    }
+
+    /**
+     * Draws a single pixelated pine tree silhouette with gentle wind sway
+     */
+    function drawPineTree(ctx, tree, baseY, color, t) {
+      ctx.fillStyle = color;
+      const tiers = Math.max(2, Math.floor(tree.height / 4));
+      const sway = Math.round(Math.sin(t * 1.4 + tree.swayOffset) * 0.6);
+
+      // Trunk
+      ctx.fillRect(tree.x, baseY - 2, 1, 2);
+
+      // Layered triangular boughs
+      for (let i = 0; i < tiers; i++) {
+        const tierProgress = i / tiers;
+        const tierY = baseY - 2 - Math.floor(tierProgress * (tree.height - 2));
+        const tierHalfW = Math.max(1, Math.round((1 - tierProgress * 0.72) * (tree.width * 0.5)));
+        const tierHeight = Math.max(2, Math.ceil(tree.height / tiers));
+        const tipSway = tierProgress > 0.5 ? sway : 0;
+
+        for (let row = 0; row < tierHeight; row++) {
+          const rowW = Math.max(0, Math.round(tierHalfW * (1 - row / tierHeight)));
+          ctx.fillRect(tree.x - rowW + tipSway, tierY - row, rowW * 2 + 1, 1);
+        }
+      }
+      // Crown tip
+      ctx.fillRect(tree.x + sway, baseY - tree.height, 1, 1);
+    }
+
+    /**
+     * Main frame render loop
+     */
+    function render(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      time += dt * Math.max(0.15, config.speed);
+
+      // Decay temporary interactive light pillars
+      for (let i = temporaryPillars.length - 1; i >= 0; i--) {
+        temporaryPillars[i].life -= temporaryPillars[i].decay * dt;
+        if (temporaryPillars[i].life <= 0) {
+          temporaryPillars.splice(i, 1);
+        }
+      }
+
+      // Occasionally trigger natural shooting stars
+      if (Math.random() < dt * 0.22) {
+        spawnShootingStar();
+      }
+
+      // 1. Render Crisp Starry Night Sky & Dithered Vertical Light Pillars
+      const skyImage = bCtx.createImageData(width, horizonY);
+      const data = skyImage.data;
+
+      for (let y = 0; y < horizonY; y++) {
+        const ny = y / horizonY;
+        const horizonHaze = Math.pow(ny, 3.0) * 18;
+        const baseR = 5 + ny * 10 + horizonHaze * 0.35;
+        const baseG = 11 + ny * 21 + horizonHaze * 0.75;
+        const baseB = 30 + ny * 42 + horizonHaze * 1.15;
+
+        for (let x = 0; x < width; x++) {
+          const idx = (y * width + x) * 4;
+          let r = baseR;
+          let g = baseG;
+          let b = baseB;
+
+          const [pr, pg, pb] = sampleLightPillars(x, y, time);
+          if (pr > 1 || pg > 1 || pb > 1) {
+            // Ordered Bayer dithering for crisp retro pixel-art vertical light falloff
+            const ditherShift = ((bayer4x4[y & 3][x & 3] / 16) - 0.5) * 22;
+            r = Math.min(255, Math.max(0, r + pr + ditherShift * (pr / 255)));
+            g = Math.min(255, Math.max(0, g + pg + ditherShift * (pg / 255)));
+            b = Math.min(255, Math.max(0, b + pb + ditherShift * (pb / 255)));
+          }
+
+          data[idx] = r;
+          data[idx + 1] = g;
+          data[idx + 2] = b;
+          data[idx + 3] = 255;
+        }
+      }
+      bCtx.putImageData(skyImage, 0, 0);
+
+      // 2. Render Twinkling Stars & Crescent Moon
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const twinkle = 0.5 + 0.5 * Math.sin(time * s.twinkleSpeed + s.phase);
+        const alpha = s.baseAlpha * (0.35 + 0.65 * twinkle);
+        bCtx.fillStyle = s.color;
+        bCtx.globalAlpha = alpha;
+        bCtx.fillRect(s.x, s.y, s.size, s.size);
+      }
+      bCtx.globalAlpha = 1.0;
+
+      drawMoon(bCtx, moon);
+
+      // 3. Render Active Shooting Stars
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const ss = shootingStars[i];
+        ss.x += ss.vx * dt;
+        ss.y += ss.vy * dt;
+        ss.life -= ss.decay * dt;
+
+        if (ss.life <= 0 || ss.y >= horizonY || ss.x < 0 || ss.x >= width) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const speedMag = Math.hypot(ss.vx, ss.vy) || 1;
+        const dx = -ss.vx / speedMag;
+        const dy = -ss.vy / speedMag;
+
+        for (let t = 0; t < ss.length; t++) {
+          const tx = Math.round(ss.x + dx * t);
+          const ty = Math.round(ss.y + dy * t);
+          if (tx >= 0 && tx < width && ty >= 0 && ty < horizonY) {
+            const tailAlpha = (1 - t / ss.length) * ss.life;
+            bCtx.fillStyle = t === 0
+              ? `rgba(255, 255, 255, ${tailAlpha.toFixed(2)})`
+              : `rgba(186, 230, 253, ${(tailAlpha * 0.85).toFixed(2)})`;
+            bCtx.fillRect(tx, ty, 1, 1);
+          }
+        }
+      }
+
+      // 4. Render Distant & Midground Mountain Silhouettes
+      bCtx.fillStyle = '#071122';
+      for (let x = 0; x < width; x++) {
+        const mh = backMountains[x] || 8;
+        bCtx.fillRect(x, horizonY - mh, 1, mh);
+      }
+
+      bCtx.fillStyle = '#040a16';
+      for (let x = 0; x < width; x++) {
+        const mh = midMountains[x] || 5;
+        bCtx.fillRect(x, horizonY - mh, 1, mh);
+      }
+
+      // 5. Render Continuous Pine Tree Forest along the Shoreline & Ground Light Sources
+      for (let i = 0; i < pineTrees.length; i++) {
+        const tree = pineTrees[i];
+        drawPineTree(bCtx, tree, horizonY, '#02060d', time);
+      }
+
+      const allPillars = lightPillars.concat(temporaryPillars);
+      for (let i = 0; i < allPillars.length; i++) {
+        const p = allPillars[i];
+        const pulse = 0.75 + 0.25 * Math.sin(time * p.shimmerSpeed + p.phase);
+        const alpha = Math.min(1, pulse * p.brightness * (p.life !== undefined ? p.life : 1));
+        bCtx.fillStyle = `rgba(${p.palette.core[0]}, ${p.palette.core[1]}, ${p.palette.core[2]}, ${alpha.toFixed(2)})`;
+        bCtx.fillRect(p.x, horizonY - 1, 1, 1);
+      }
+
+      // 6. Render Shimmering Night Lake Reflection (below horizonY)
