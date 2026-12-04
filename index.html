@@ -423,6 +423,14 @@ button,a{-webkit-tap-highlight-color:transparent}
   #site-topbar #mobile-menu-btn{width:40px!important;height:40px!important}
 }
 </style>
+
+<style id="sidebar-close-transform-fix">
+/* Keep the drawer hidden when closed; the fixed-layer transform must not pin it open. */
+#mobile-menu.site-sidebar:not(.is-open){transform:translateX(105%)!important;pointer-events:none!important}
+#mobile-menu.site-sidebar.is-open{transform:translateX(0)!important;pointer-events:auto!important}
+#mobile-menu #sidebar-close-btn{pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+#sidebar-backdrop:not(.is-open){pointer-events:none!important}
+</style>
 </head>
 <body class="bg-obsidian-900 text-slate-200 font-sans antialiased selection:bg-niobium-500 selection:text-white overflow-x-hidden">
 
