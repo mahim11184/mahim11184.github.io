@@ -411,7 +411,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   max-height:100vh!important;
   max-height:100dvh!important;
   width:min(360px,90vw,calc(100vw - 16px))!important;
-  transform:translateZ(0)!important;
+
   isolation:isolate!important;
 }
 #sidebar-backdrop{z-index:2900!important}
@@ -424,13 +424,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 </style>
 
-<style id="sidebar-close-transform-fix">
-/* Keep the drawer hidden when closed; the fixed-layer transform must not pin it open. */
-#mobile-menu.site-sidebar:not(.is-open){transform:translateX(105%)!important;pointer-events:none!important}
-#mobile-menu.site-sidebar.is-open{transform:translateX(0)!important;pointer-events:auto!important}
-#mobile-menu #sidebar-close-btn{pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
-#sidebar-backdrop:not(.is-open){pointer-events:none!important}
+
+
+<style id="unified-sidebar-final-fix">
+#sidebar-backdrop{position:fixed!important;inset:0!important;z-index:10010!important;display:block!important;background:rgba(2,6,23,.72)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .28s ease,visibility 0s linear .28s!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}
+#sidebar-backdrop.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:opacity .28s ease,visibility 0s linear 0s!important}
+#mobile-menu.site-sidebar{position:fixed!important;inset:0 0 0 auto!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;z-index:10020!important;width:min(360px,90vw,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important;height:100vh!important;height:100dvh!important;max-height:100vh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;transform:translate3d(calc(100% + 8px),0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s!important;will-change:transform}
+#mobile-menu.site-sidebar.is-open{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear 0s!important}
+#mobile-menu #sidebar-close-btn{position:relative!important;z-index:3!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+body.sidebar-open{overflow:hidden!important}
+@media(prefers-reduced-motion:reduce){#mobile-menu.site-sidebar,#sidebar-backdrop{transition:none!important}}
 </style>
+
 </head>
 <body class="bg-obsidian-900 text-slate-200 font-sans antialiased selection:bg-niobium-500 selection:text-white overflow-x-hidden">
 
@@ -724,25 +729,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 
     <!-- APPLICATION LOGIC -->
     <script>
-        // Slide-in navigation sidebar
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-        const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
-        function setSidebarOpen(open) {
-            if (!mobileMenu || !sidebarBackdrop || !mobileMenuBtn) return;
-            mobileMenu.classList.toggle('is-open', open);
-            sidebarBackdrop.classList.toggle('is-open', open);
-            document.body.classList.toggle('sidebar-open', open);
-            mobileMenu.setAttribute('aria-hidden', String(!open));
-            sidebarBackdrop.setAttribute('aria-hidden', String(!open));
-            mobileMenuBtn.setAttribute('aria-expanded', String(open));
-        }
-        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => setSidebarOpen(true));
-        if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', () => setSidebarOpen(false));
-        if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
-        document.addEventListener('keydown', event => { if (event.key === 'Escape') setSidebarOpen(false); });
-
         // Toggle Older Versions visibility
         let olderExpanded = false;
         function toggleOlderVersions() {
@@ -1486,5 +1472,50 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 </script>
 <script>(function(){const a=document.querySelector('[data-sidebar-page="home"]');if(a)a.setAttribute('aria-current','page');})();</script>
+
+<script id="unified-sidebar-controller">
+(function () {
+  const menuButton=document.getElementById('mobile-menu-btn');
+  const menu=document.getElementById('mobile-menu');
+  const backdrop=document.getElementById('sidebar-backdrop');
+  const closeButton=document.getElementById('sidebar-close-btn');
+  if(!menuButton||!menu||!backdrop)return;
+  let isOpen=false;
+  const selector='a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  function setOpen(open,restoreFocus=true){
+    const wasInside=menu.contains(document.activeElement);
+    isOpen=Boolean(open);
+    menu.classList.toggle('is-open',isOpen);
+    backdrop.classList.toggle('is-open',isOpen);
+    document.body.classList.toggle('sidebar-open',isOpen);
+    menu.setAttribute('aria-hidden',String(!isOpen));
+    backdrop.setAttribute('aria-hidden',String(!isOpen));
+    menuButton.setAttribute('aria-expanded',String(isOpen));
+    menu.inert=!isOpen;
+    if(isOpen){const control=closeButton||menu.querySelector(selector);if(control)control.focus({preventScroll:true})}
+    else if(restoreFocus&&wasInside)menuButton.focus({preventScroll:true});
+  }
+  setOpen(false,false);
+  document.addEventListener('click',function(event){
+    const target=event.target instanceof Element?event.target:null;
+    if(!target)return;
+    if(target.closest('#mobile-menu-btn')){event.preventDefault();setOpen(!isOpen);return}
+    if(target.closest('#sidebar-close-btn')||target.closest('#sidebar-backdrop')){event.preventDefault();setOpen(false);return}
+    if(target.closest('#mobile-menu .sidebar-nav a'))setOpen(false,false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(!isOpen)return;
+    if(event.key==='Escape'){event.preventDefault();setOpen(false);return}
+    if(event.key==='Tab'){
+      const controls=Array.from(menu.querySelectorAll(selector)).filter(el=>!el.disabled&&el.getClientRects().length);
+      if(!controls.length){event.preventDefault();closeButton?.focus({preventScroll:true});return}
+      const first=controls[0],last=controls[controls.length-1];
+      if(event.shiftKey&&(document.activeElement===first||!menu.contains(document.activeElement))){event.preventDefault();last.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
