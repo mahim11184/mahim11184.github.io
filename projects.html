@@ -140,6 +140,51 @@ button,a{-webkit-tap-highlight-color:transparent}
   #site-topbar .topbar-inner{min-height:64px!important;padding-left:14px!important;padding-right:14px!important}
 }
 </style>
+
+<style id="sidebar-scroll-reliability-fix">
+/* Make the entire drawer a real touch-scroll container on every page. */
+#mobile-menu.site-sidebar{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:rgba(103,232,249,.42) transparent!important;
+  padding-bottom:max(18px,env(safe-area-inset-bottom))!important;
+}
+#mobile-menu.site-sidebar > .sidebar-brand,
+#mobile-menu.site-sidebar > .relative.mx-4,
+#mobile-menu.site-sidebar > .sidebar-kicker,
+#mobile-menu.site-sidebar > .sidebar-nav,
+#mobile-menu.site-sidebar > .sidebar-footer{
+  flex:0 0 auto!important;
+}
+#mobile-menu.site-sidebar > .sidebar-nav{
+  position:relative!important;
+}
+#mobile-menu.site-sidebar > .sidebar-footer{
+  margin-top:18px!important;
+}
+#mobile-menu.site-sidebar::-webkit-scrollbar{width:5px}
+#mobile-menu.site-sidebar::-webkit-scrollbar-thumb{
+  background:rgba(103,232,249,.35);
+  border-radius:99px;
+}
+@media(max-height:560px){
+  #mobile-menu.site-sidebar > .sidebar-brand{padding-top:20px!important;padding-bottom:18px!important}
+  #mobile-menu.site-sidebar > .relative.mx-4{margin-top:12px!important}
+  #mobile-menu.site-sidebar > .sidebar-kicker{margin-top:18px!important}
+  #mobile-menu.site-sidebar > .sidebar-nav{padding-top:12px!important;padding-bottom:12px!important}
+}
+</style>
+
 </head>
 <body class="bg-sky-50/70 text-slate-900 dark:bg-github-dark dark:text-github-text font-sans antialiased min-h-screen transition-colors duration-200 selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
     <canvas id="lighthouse-background" aria-hidden="true"></canvas>
