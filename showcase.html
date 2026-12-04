@@ -1012,8 +1012,8 @@ main,footer,#site-topbar{position:relative;z-index:2}
       const tall=Math.random()>.25;
       return {
         x:Math.max(1,Math.min(width-2,((i+.5)*width/count+(Math.random()-.5)*2)|0)),
-        height:horizon*(tall?.58+Math.random()*.4:.32+Math.random()*.3),
-        half:tall?1.5+Math.random()*1.8:1+Math.random()*1.2,
+        height:horizon*(tall ? 0.58+Math.random()*.4:.32+Math.random()*.3),
+        half:tall ? 1.5+Math.random()*1.8:1+Math.random()*1.2,
         phase:Math.random()*6.283,speed:.7+Math.random()*1.7,
         strength:.45+Math.random()*.5,palette:palettes[Math.random()*palettes.length|0]
       };
